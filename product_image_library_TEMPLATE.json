@@ -1,0 +1,301 @@
+{
+  "version": 2,
+  "products": [
+    {
+      "name": "Cold Brew Coffee - Original Black",
+      "category": "Cold brew"
+    },
+    {
+      "name": "Cold Brew Coffee - Tonic Citrus Lime",
+      "category": "Cold brew"
+    },
+    {
+      "name": "Cold Brew Coffee Taster Pack",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Cold Brew Coffee- Toasted Coconut Latte",
+      "category": "Cold brew"
+    },
+    {
+      "name": "Dark Roast",
+      "category": "Coffee"
+    },
+    {
+      "name": "Decaf Capsules - 25 pcs",
+      "category": "Capsules"
+    },
+    {
+      "name": "Double Blend",
+      "category": "Coffee"
+    },
+    {
+      "name": "Double Blend Bulk Order",
+      "category": "Coffee"
+    },
+    {
+      "name": "Drip Coffee Bags",
+      "category": "Coffee"
+    },
+    {
+      "name": "Espresso Capsules - 25 pcs",
+      "category": "Capsules"
+    },
+    {
+      "name": "Ethiopia Bundle",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Gift Coffee Subscription: 3 Months",
+      "category": "Gift subscription"
+    },
+    {
+      "name": "Gift Coffee Subscription: 6 Months",
+      "category": "Gift subscription"
+    },
+    {
+      "name": "Impact Coffee & Chocolate Bundle",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Kenya Bundle",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Kenyan Single 450gr",
+      "category": "Coffee"
+    },
+    {
+      "name": "Kenyan Triple 450gr",
+      "category": "Coffee"
+    },
+    {
+      "name": "Lungo Capsules - 25 pcs",
+      "category": "Capsules"
+    },
+    {
+      "name": "Microlot Bundle",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Microlot Series: El Mirante",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Emma",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Ka Irima",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Kahoya",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Kamavindi",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: KiQwetu",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Kolobus",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Lion Hills 3.0",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Mburugu",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Misadhi",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Muhindi",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Mururi",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Nandi",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Piko",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Riverhut",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Sakami",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Ziwa",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Taster Pack",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Moyee Coffee Decaf",
+      "category": "Coffee"
+    },
+    {
+      "name": "Moyee Coffee Taster Pack",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Single Origin",
+      "category": "Coffee"
+    },
+    {
+      "name": "Single Origin - Kenya",
+      "category": "Coffee"
+    },
+    {
+      "name": "Single Origin - Tanzania",
+      "category": "Coffee"
+    },
+    {
+      "name": "Single: Ethiopia",
+      "category": "Coffee"
+    },
+    {
+      "name": "Single: Kenya",
+      "category": "Coffee"
+    },
+    {
+      "name": "Single: Tanzania",
+      "category": "Coffee"
+    },
+    {
+      "name": "Single Origin Bulk Order",
+      "category": "Coffee"
+    },
+    {
+      "name": "Taster Pack + Emma Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Taster Pack + Kamavindi Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Taster Pack + KiQwetu Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Taster Pack + Lions Hills 3.0 Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Taster Pack + Mburugu Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Taster Pack + Muhindi Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Taster Pack + Mururi Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Taster Pack + Ziwa Microlot",
+      "category": "Pack / bundle"
+    },
+    {
+      "name": "Triple Blend",
+      "category": "Coffee"
+    },
+    {
+      "name": "Moccamaster KBG Select",
+      "category": "Home machine"
+    },
+    {
+      "name": "Moccamaster KBGT Thermos",
+      "category": "Home machine"
+    },
+    {
+      "name": "Moccamaster One Cup",
+      "category": "Home machine"
+    },
+    {
+      "name": "JURA E8",
+      "category": "Home machine"
+    },
+    {
+      "name": "JURA Z10",
+      "category": "Home machine"
+    },
+    {
+      "name": "JURA J10",
+      "category": "Home machine"
+    },
+    {
+      "name": "JURA ENA 8",
+      "category": "Home machine"
+    },
+    {
+      "name": "JURA J10 Twin",
+      "category": "Home machine"
+    },
+    {
+      "name": "Moccamaster KBG Select — Forest Green",
+      "category": "Home machine"
+    },
+    {
+      "name": "Microlot Series: Blue Mountain",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Winter Microlot",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Christmas Microlot: Neri",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Gaga Estate",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Lion Hills 2.0",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Manyeki",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Mugo",
+      "category": "Individual microlot"
+    },
+    {
+      "name": "Microlot Series: Nyagah Farm",
+      "category": "Individual microlot"
+    }
+  ],
+  "animation": {
+    "size": 100,
+    "duration": 10,
+    "rotation": 8,
+    "density": 4,
+    "disabledProducts": []
+  },
+  "images": {}
+}
