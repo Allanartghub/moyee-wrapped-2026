@@ -1,36 +1,55 @@
-MOYEE WRAPPED V3 — INTERNAL ONLY
-Backend requires Node.js 22 or newer.
+MOYEE WRAPPED 2026 — CLOUDFLARE BETA (2026-12-04)
 
-LOCAL PREVIEW: Open index.html directly, or run npm start to serve it locally. Enter allan@moyeecoffee.com in the ICC access gate to open local admin mode, then load member_wrapped_PRIVATE.csv using the file picker. This local email match does not verify identity. The real CSV is ignored by Git and must not be committed or deployed.
+This package adapts the supplied latest index(1).html to Cloudflare Workers + KV. No member data, credentials, Supabase SDK or database credentials are included. It keeps the story engine, qualitative community story, CSS, animations, image mappings and card generator. Public sales and subscriber aggregates are not included. The original browser-only CSV upload and email-only administrator bypass are disabled. The hosted admin interface is for member search; local image editing is not exposed.
 
-SHOPIFY AUTH BACKEND: A server-side OpenID Connect authorization-code flow with PKCE is scaffolded in server/index.mjs. It validates state, nonce, issuer signatures and the verified email claim, then matches that email against a server-side CSV. A member can retrieve only their own record. The admin search and member preview routes require a verified account matching ADMIN_EMAIL (default allan@moyeecoffee.com). The CSV is never served as a static file.
+BEFORE YOU START
+1. Unpublish any existing GitHub Pages deployment containing the real CSV, restrict the old repository, and follow GitHub's sensitive-data history cleanup guidance. Deletion in a new commit is not enough. Notify Moyee's responsible privacy contact if it was exposed. Obtain approval for Cloudflare processing. The community campaign is publicly accessible in INTERNAL mode; use separate access control if embargoed.
+2. Extract this ZIP into a new clean folder. Copy your full existing images/ folder into public/images/ (not the repository root). Do not copy CSVs, old secrets, old .git or old server/config into public. The full image folder was not provided with the latest HTML, so it is not included in this package. The individual supplied WebP and catalogue template are included.
+3. Install Node.js 22+ and Python 3.9+. Open a terminal in this extracted project folder. Use python or py (Windows) / python3 (Mac/Linux). Put the original member CSV outside the repo, for example ../member_wrapped_PRIVATE.csv. Create ../testers.txt with approved actual ICC emails, one per line. Work emails not in the CSV will not match; use their actual ICC emails. If empty/no tester file, only the admin can test in INTERNAL mode.
 
-TO CONFIGURE SHOPIFY: Copy .env.example to .env. Set AUTH_MODE=shopify, SHOPIFY_ACCOUNT_ISSUER and SHOPIFY_ACCOUNT_CLIENT_ID from the Shopify Customer Account OIDC configuration, and optionally SHOPIFY_ACCOUNT_CLIENT_SECRET if the registered client requires it. Configure the exact OIDC_REDIRECT_URI as an allowed callback URL in Shopify (default http://localhost:3000/auth/callback for local integration testing). Set APP_ORIGIN to the public backend origin, use HTTPS in production, and set a random SESSION_SECRET of at least 32 characters. For example, generate one with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))". Keep the production CSV outside the public web root and set MEMBER_CSV_PATH to its absolute path. Start with npm start. Do not send credentials or the private CSV through chat or commit them.
+SETUP
+npm install
+npm test
+npx wrangler login
 
-DEPLOYMENT STATUS: This backend is not live or connected to Shopify yet. Shopify issuer/client settings, callback registration, and a private backend deployment are still required. Use one same-origin app/backend host for the page and API; do not rely on a static GitHub Pages deployment for protected member data. Do not claim production access is active until the Shopify Customer Account flow is configured and tested.
+In Cloudflare dashboard > Storage & databases > KV, create a private namespace; copy its ID. Or run:
+npx wrangler kv namespace create ICC_MEMBERS
 
-VALIDATION: Run npm test for local server access-control and private-CSV exposure checks. Run npm run check for the backend syntax check.
+Edit wrangler.jsonc, replacing REPLACE_WITH_KV_NAMESPACE_ID with the real namespace ID. Keep LAUNCH_MODE as INTERNAL. This package uses per-location Cloudflare rate-limiting bindings; they are approximate rather than global. Use unused namespace IDs for these rate-limit bindings within your account.
 
-PRODUCT IMAGES: Coffee and story image mappings use direct-child files in images/products/ only; images/products/rest/ is excluded. Missing photos use individually labelled placeholders. Admin test mode > Product image library lets you upload or replace a PNG, JPEG or WebP for an exact product title. Custom uploads override local photos, are resized to max 1000 px, and stay in the browser session. Export the image library to save a JSON copy for another session or computer. Version 2 exports include the animation configuration; version 1 libraries remain importable. The public and individual views use the same image library, and assigned favourite images also appear on downloadable identity cards.
+PREPARE PRIVATE DATA (RUN ONCE)
+python scripts/prepare-members.py "../member_wrapped_PRIVATE.csv" "../wrapped-private" --testers "../testers.txt"
 
-HOMEPAGE CASCADE: The “Good coffee. Big year.” hero uses a staggered, mostly vertical falling animation of eligible individual coffees and microlots. Each shuffled round shows every enabled coffee once before reshuffling; bags have restrained rotation and drift, and are distributed across spaced lanes covering the full hero. The light cream background keeps the headline prominent. Emma, Winter Microlot and Blue Mountain are excluded from this animation. Country-specific single bags are shown as “Single: Ethiopia”, “Single: Kenya” and “Single: Tanzania”; overlapping legacy single and Kenya Triple records remain in the catalogue but are consolidated out of the animation. Bundles, taster packs, bulk listings, subscriptions, capsules, cold brew, drip coffee, machines and accessories are excluded. On smaller screens the concurrency cap is reduced, and reduced-motion preferences show a still arrangement. The hero does not use assets from images/products/rest/.
+Use your actual input filename. Default campaign expiry is 2027-02-01 00:00 UTC; set --expiry with an ISO timestamp if Moyee approves a different end date. Output folder must not exist and must be outside this repo. The script refuses to overwrite a previous batch. Preserve it securely (do not regenerate casually, because codes and keys will change). It contains:
+- icc_kv_import.json: private per-member data and keyed HMAC code verifiers, plus admin search index
+- cloudflare_secrets.json: random signing and verifier secrets, admin credential verifier and expiry
+- icc_campaign.csv: emails, first names, plaintext individual 128-bit random access codes, tester status
+- admin_code.txt: separate administrator email and code
+Never commit these files, send them in a team chat, or upload them to the static assets directory. Only upload the campaign CSV to the authorised mail platform if appropriate; restrict access and delete imported credential fields once no longer needed.
 
-ANIMATION CONTROLS: In Admin test mode > Product image library, enable or disable each coffee, add individual coffees or microlots, adjust bag size, fall duration, rotation and density, then preview, pause or replay the homepage animation. New eligible items appear in the animation without code changes; items without photography use replaceable, named placeholders. Export and restore the image library to save these settings alongside image assignments.
+IMPORT AND DEPLOY
+npx wrangler kv bulk put "../wrapped-private/icc_kv_import.json" --binding ICC_MEMBERS --remote
+npx wrangler deploy --secrets-file "../wrapped-private/cloudflare_secrets.json"
 
-COFFEE SHOWCASE: A separate auto-moving coffee bag carousel shows eligible coffee and microlot products; hover/focus pauses it, and Pause, ↑ or ↓ controls or a tap reveal origin details. Origin cards show the supplied country, region, verification status and source caveats. Conflicting, provisional, historical and unconfirmed details remain explicitly labeled; the source notes are presented as supplied and are not independently verified here.
+Open the workers.dev address printed by Wrangler. Confirm /api/health returns ready:true (configuration only, not a proof of KV connectivity). Test the actual admin login using admin_code.txt. Send individual tester codes privately; use their matching ICC emails. Check their records against source CSV. KV updates may take time to propagate. Cloudflare account may require setting a workers.dev subdomain. No credit card or custom domain should be necessary for the Workers Free tier, subject to account requirements.
 
-THANK-YOU ARTWORK: The closing community and member chapters include images/2026-wrapped-thankyou.webp, optimized from the supplied source image. Original PNG/JPEG assets are backed up outside the deployment project.
+RELEASE TESTS (REQUIRED)
+- Test two approved members with actual different records. Correct email/code works; swapped code fails. Try an unapproved member in INTERNAL mode (should fail).
+- Admin email without correct admin code fails. Admin can search and select members. Ordinary member cannot POST /api/admin/members or GET /api/admin/members/<id> (403). Unauthenticated /api/me is 401. Invalid/expired credentials fail. Private responses are no-store.
+- Direct CSV and private JSON paths return 404 on the hosted site. Check old GitHub URLs and history separately.
+- Logout removes session cookie and clears rendered private state. Signed cookies expire after 30 minutes; logout clears the browser cookie but does not individually revoke a stolen copy until expiry. Rotating SESSION_SECRET revokes all sessions. Revocation via KV is eventually consistent. Never use a shared access code.
+- Verify all product/background images, chapter navigation, mobile and desktop, downloadable card, qualitative community story and published impact claims. Confirm geography and impact wording with Moyee before sending.
+- Test campaign email merge fields using two real authorised addresses. Ensure personalised codes do not appear in tracking URLs or public fields.
 
-MASCOT: The supplied images/beanie icon.webp replaces the temporary mascot throughout the homepage, coffee showcase, origin cards and every story chapter, including individual member wraps. The supplied images/beanie hero.webp flies upward on both community and individual thank-you chapters.
+GO LIVE ONLY AFTER SIGN-OFF
+Change LAUNCH_MODE in wrangler.jsonc from INTERNAL to LIVE. Redeploy:
+npx wrangler deploy
+This enables all eligible CSV records without generating new codes. Test two actual ordinary members again and send the campaign. To stop personalised access, set LAUNCH_MODE to CLOSED and redeploy. The public community story remains accessible. Link from Shopify to the workers.dev URL; no native Shopify login is included.
 
-CHAPTER IMAGE SLOTS: Add these requested WebP images directly inside images/ (not images/products/): hero1.webp — homepage “GOOD COFFEE. BIG YEAR.” background, behind the falling bags; opening.webp — Moyee Ireland Wrapped opening; triple-winner.webp — “The people have spoken” winner visual; discoveries1.webp — community and member discoveries chapters; clubbackground.webp — community club chapter; beyondbackground.webp — “Beyond the cup” impact chapter. Background-image chapters use white text over a darkened image treatment. Until supplied, each slot displays a labelled placeholder with its expected filename. The Triple Blend winner image has no frame and uses contain sizing so its aspect ratio is preserved; the original Triple Blend product photo remains in the ranking bars. “You kept the coffee brewing” is unchanged.
-ICC OPENINGS: A shuffled image pool assigns an image from the available youropening WebP files only to each member's opening chapter. A member's next preview uses a different image; “Your year in numbers” and “Your go-to coffee” remain unchanged. Twelve files are present; the active pool uses youropening1–4.webp and youropening6–12.webp, leaving youropening5.webp available but intentionally outside the pool.
-ICC DOWNLOAD CARD: “Save my card” exports a 1080 × 1920 image using that member's randomized opening photo as the background, the Moyee logo, and the title “Your Radical Impact Coffee Wrapped 2026.” The flying beanie hero appears as a badge, alongside the member's highest-weight standalone coffee (ties included) and its mapped region only when the region is sufficiently reliable. The card does not include member name or email.
+GITHUB (OPTIONAL AFTER FIRST DEPLOY)
+Create a clean private repository for the sanitised package and images; no need to delay first deployment by setting up GitHub automation. Commit only source/public assets and package-lock.json generated by npm install. Use Cloudflare Workers Builds to connect this clean repository later. Do not reconnect or publish the old repository until the data-history issue has been resolved. Disable preview URLs/deployments with live bindings. Ensure future GitHub deploys preserve the intended launch mode and secrets.
 
-MACHINE CHAPTERS: The machines-sold selection uses images/products/moccamaster-kbg-select-black.webp. The Forest Green winner chapter uses a large images/moccamaster-winner.webp photo (contained on desktop, cover-cropped on mobile) with an overlaid Forest Green caption and the 22-unit count.
-
-BRANDING AND TYPE: The site header uses images/moyee.webp as its logo. Main headings and body copy use slightly wider letter spacing and pink/black offset shadows for emphasis. The homepage yellow ring is removed.
-
-BACKGROUND IMAGES: Product photos use multiply blending on the showcase to visually merge plain white backdrops with the cream card; this is a display treatment, not destructive background removal or a transparent source edit.
-
-V2 figures and private CSV are unchanged. Country scope, historical origins, confirmed weight limitations and production authentication remain outstanding. Farm/environment photos are not yet supplied and are intentionally not used. Not a public deployment.
+VALIDATION PERFORMED HERE
+- JS syntax checks passed for Worker and frontend; seven Node tests passed with mocked KV/rate-limit/assets bindings; mobile browser smoke test passed with mocked API and no images.
+- Data preparation successfully read the supplied CSV in a temporary directory, then deleted generated outputs. No real data or codes in ZIP.
+- Not tested against actual Cloudflare bindings, quota, network, full image assets or campaign mail platform. No security audit or production sign-off. Verify all real hosted release tests above before sending. Worker Free has a 10 ms CPU budget; watch actual Cloudflare errors and CPU usage. Native Cloudflare rate limiting is approximate and per location. No central server-side per-session revocation; short signed sessions and credential-version checks are used. Existing figures are not independently validated by this code migration.

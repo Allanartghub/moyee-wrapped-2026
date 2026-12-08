@@ -136,7 +136,8 @@ button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black)}
 .coffee-window:after{bottom:0;background:linear-gradient(transparent,var(--cream))}
 .coffee-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px;animation:coffeeFall 72s linear infinite}
 .coffee-window.direction-up .coffee-track{animation-name:coffeeRise}
-.coffee-window:hover .coffee-track,.coffee-window:focus-within .coffee-track,.coffee-window.paused .coffee-track{animation-play-state:paused}
+.coffee-window.touch-paused .coffee-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.coffee-window:hover .coffee-track{animation-play-state:paused}}
 .coffee-card{min-width:0;display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:8px;text-align:left;background:var(--cream);color:var(--black);border:1.5px solid var(--black);border-radius:5px 19px 5px 5px;padding:9px 8px;box-shadow:2px 2px 0 #181717;isolation:isolate}
 .coffee-card:hover,.coffee-card[aria-pressed=true]{background:var(--pink);transform:rotate(-1deg) scale(1.015)}
 .coffee-card .product-visual{height:84px;filter:drop-shadow(0 3px 0 #18171718)}
@@ -228,418 +229,54 @@ button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black)}
 .chapter-image-slot-inline{display:grid;place-items:center;width:max-content;max-width:100%;min-width:min(100%,140px);min-height:110px;margin:6px auto;overflow:visible;background:transparent}
 .chapter-image-slot-inline .image-slot-image{position:relative;inset:auto;display:block;width:auto;height:auto;max-width:min(100%,360px);max-height:220px;object-fit:contain}
 .chapter-image-slot-inline.loaded{min-height:0}
-.stage.moccamaster-winner-scene{height:min(82vh,760px);min-height:620px;background-color:#326747}
+.stage.moccamaster-winner-scene{height:auto;min-height:620px;background-color:#326747}
 .stage.moccamaster-winner-scene .rings{display:none}
 .stage.moccamaster-winner-scene>.arrival[style]{animation:none}
-.stage.moccamaster-winner-scene .moccamaster-winner-art{position:absolute;inset:0;z-index:-2;width:auto;height:auto;margin:0;pointer-events:none}
-.stage.moccamaster-winner-scene .moccamaster-winner-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:brightness(.5)}
-.stage.moccamaster-winner-scene .moccamaster-winner-label{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:2;display:grid;gap:3px;width:max-content;max-width:calc(100% - 24px);padding:9px 14px;background:var(--cream);border:2px solid #326747;border-radius:4px;color:#326747;font-size:clamp(15px,2.2vw,22px);font-weight:900;line-height:1.15;text-align:center;box-shadow:3px 3px 0 var(--black)}
-.stage.moccamaster-winner-scene .moccamaster-winner-label strong{font-size:.76em}
+.stage.moccamaster-winner-scene .moccamaster-winner-art{position:relative;inset:auto;z-index:0;display:grid;justify-items:center;gap:8px;width:100%;height:auto;margin:0;pointer-events:none}
+.stage.moccamaster-winner-scene .moccamaster-winner-art img{display:block;width:auto;height:auto;max-width:100%;max-height:min(52vh,480px);object-fit:contain;object-position:center;filter:none}
+.stage.moccamaster-winner-scene .moccamaster-winner-art figcaption{font-family:var(--display);font-size:clamp(14px,2vw,19px);font-weight:900;text-align:center}
 .product-gallery.forest-green-gallery .product-tile{flex-basis:240px}
 .product-gallery.forest-green-gallery .product-visual{height:240px}
-@media(max-width:750px){.chapter-image-slot-inline .image-slot-image{max-height:180px}.stage.moccamaster-winner-scene{height:min(82vh,700px);min-height:580px}.stage.moccamaster-winner-scene .moccamaster-winner-art img{object-fit:cover;object-position:center 52%}.stage.moccamaster-winner-scene .moccamaster-winner-label{bottom:64px;font-size:16px}}
+@media(max-width:750px){.chapter-image-slot-inline .image-slot-image{max-height:180px}.stage.moccamaster-winner-scene{min-height:580px}.stage.moccamaster-winner-scene .moccamaster-winner-art img{max-height:42vh}}
 .animation-admin{margin:16px 0 0;padding:13px;border:1px solid #d5c9c0}.animation-admin legend{padding:0 6px;font-weight:900}.animation-admin .asset-note{margin:0 0 10px}.animation-admin .field{min-width:145px}.animation-admin .field span{font-size:12px;font-weight:900}.animation-admin input[type=range]{min-height:20px;padding:0;accent-color:var(--pink)}.animation-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px 12px;max-height:210px;overflow:auto;margin-top:12px;padding:10px;border:1px solid #d5c9c0;background:#fff}.animation-product-option{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.3}.animation-product-option input{margin:2px 0 0;flex:none;accent-color:var(--pink)}.animation-product-option small{display:block;color:#716661;font-size:10px}.product-placeholder-name{position:absolute;left:8%;right:8%;bottom:6%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:clamp(5px,1vw,8px);font-weight:900;line-height:1;color:#181717}@media(max-width:480px){.animation-admin .field{min-width:100%}.animation-products{grid-template-columns:1fr}}
-.brand{display:block;width:56px;height:76px;flex:0 0 auto;font-size:0;line-height:0;letter-spacing:0;background:url("images/moyee.webp") center/contain no-repeat}
+.brand{display:block;width:56px;height:76px;flex:0 0 auto;font-size:0;line-height:0;letter-spacing:0;text-decoration:none;background:url("images/moyee.webp") center/contain no-repeat}
 .brand small{display:none}
 .hero:after{display:none;content:none}
 body{letter-spacing:.012em}
 .hero h1,.hero h1 span,.entry h2,.stage h2,.identity{letter-spacing:-.01em;text-shadow:2px 3px 0 var(--pink),4px 5px 0 var(--black)}
 .stage .big{letter-spacing:-.025em}
 .stat strong{letter-spacing:-.02em}
+.coffee-podium{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:650px;margin:12px auto 4px}
+.podium-winner{display:flex;flex-direction:column;align-items:center;text-align:center}
+.podium-winner .product-visual{width:clamp(150px,28vw,240px);height:clamp(150px,28vw,240px)}
+.podium-winner h3{margin:2px 0 0;font-family:var(--display);font-size:clamp(22px,4vw,36px);line-height:1;overflow-wrap:anywhere}
+.podium-rest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:0;padding:12px 0 0;border-top:2px solid var(--black);list-style:none}
+.podium-item{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.podium-item .product-visual{width:clamp(64px,12vw,100px);height:clamp(64px,12vw,100px)}
+.podium-item h3{margin:5px 0 0;font-family:var(--display);font-size:clamp(12px,2vw,18px);line-height:1.1;overflow-wrap:anywhere}
+.club-join{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:2px solid var(--black);border-radius:999px;background:var(--black);color:var(--cream);font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--black)}
+.club-join:hover{transform:translateY(-2px);box-shadow:5px 5px 0 var(--black)}
+.coffee-showcase-jump{display:inline-flex;margin-top:12px;padding:10px 14px;border:2px solid var(--black);border-radius:999px;background:var(--black);color:var(--cream);font:inherit;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--pink)}
+.coffee-showcase-jump:hover{transform:translateY(-2px)}
 @media(max-width:750px){.brand{width:50px;height:68px}}
-</style></head><body><header><div class="brand" aria-label="Moyee Coffee">moyee<small>RADICALLY GOOD COFFEE</small></div><div class="headright"><span class="tag">2026 / internal prototype V3</span><button class="outline topbutton" id="adminToggle" aria-expanded="false">Admin test mode</button></div></header><main>
+</style></head><body><header><a class="brand" id="brandHome" href="#home" aria-label="Moyee Coffee home">moyee<small>RADICALLY GOOD COFFEE</small></a><div class="headright"><span class="tag">2026 / Year in review</span><button class="outline topbutton" id="adminToggle" aria-expanded="false">Admin test mode</button></div></header><main>
 <section id="admin" class="admin" hidden><h2>Admin preview · local testing only</h2><p>Load the private member CSV from the data engine. The file stays in this browser session; nothing is uploaded. This is not a production login.</p><div class="controls"><div class="field"><label for="file">Member data (CSV)</label><input id="file" type="file" accept=".csv,text/csv"></div><div class="field"><label for="search">Filter name or email</label><input id="search" type="search" placeholder="Search members" disabled></div><div class="field"><label for="members">Select ICC member</label><select id="members" disabled><option value="">Load CSV first</option></select></div><button id="preview" disabled>Preview member →</button><button class="outline" id="clear" disabled>Clear data</button></div><p class="msg" id="adminMsg" role="status">No member records loaded.</p><details class="asset-admin" id="assetAdmin"><summary>Product image library · <span id="assetCount">0 assigned</span></summary><p>Assign a real coffee bag or machine photo once. It appears automatically in the public and personal stories wherever that exact product is featured. Images stay in this browser session; export the image library to keep your work.</p><div class="controls"><div class="field"><label for="assetProduct">Product</label><select id="assetProduct"></select></div><div class="field"><label for="assetFile">Upload product photo</label><input id="assetFile" type="file" accept="image/png,image/jpeg,image/webp"></div><button id="assetRemove" class="outline">Remove image</button></div><div class="asset-preview" id="assetPreview"></div><div class="controls"><div class="field"><label for="assetNew">Add a new catalogue item</label><input id="assetNew" placeholder="Exact product name"></div><div class="field"><label for="assetNewCategory">Item type</label><select id="assetNewCategory"><option>Coffee</option><option>Individual microlot</option><option>Additional product</option><option>Home machine</option></select></div><button id="assetAdd" class="outline">Add product</button></div><fieldset class="animation-admin"><legend>Homepage coffee-bag cascade</legend><p class="asset-note">Choose which individual coffees fall, then tune the motion. Missing photos stay as named, replaceable placeholders.</p><div class="controls"><label class="field">Bag size <span id="animSizeValue">100%</span><input id="animSize" type="range" min="65" max="140" value="100"></label><label class="field">Fall duration <span id="animDurationValue">10 s</span><input id="animDuration" type="range" min="6" max="18" value="10"></label><label class="field">Rotation <span id="animRotationValue">8°</span><input id="animRotation" type="range" min="2" max="14" value="8"></label><label class="field">Animation density <span id="animDensityValue">7 bags</span><input id="animDensity" type="range" min="2" max="10" value="7"></label></div><div class="controls"><button id="animationPreview" type="button">Preview on homepage ↗</button><button id="animationPause" class="outline" type="button" aria-pressed="false">Pause animation</button><button id="animationReplay" class="outline" type="button">Replay animation</button></div><div id="animationProducts" class="animation-products" aria-label="Coffee bags included in homepage animation"></div></fieldset><div class="controls"><button id="assetExport">Export image library ↓</button><div class="field"><label for="assetImport">Restore / import image library (JSON)</label><input type="file" id="assetImport" accept=".json,application/json"></div></div><p class="msg" role="status" id="assetMsg">Use PNG or WebP with transparent backgrounds for the best results. New catalogue items and animation settings are saved with the library.</p></details></section>
-<section id="home" class="home"><div class="hero"><div class="tag">MOYEE COFFEE / YEAR IN REVIEW / 2026</div><div><h1>Good coffee.<span>Big year.</span></h1><p>Every bag had a story. Every cup was part of something bigger.</p></div><div class="hero-gallery" id="heroGallery" aria-hidden="true"></div><div class="hero-mascot" id="heroMascot" aria-hidden="true"></div><button id="heroStart">Unwrap the year ↗</button><button id="heroCarouselToggle" class="outline hero-carousel-toggle" type="button" aria-pressed="false">Pause products</button></div><div class="aside"><article class="entry public"><div><div class="tag">01 / Open to everyone</div><h2>Moyee Ireland Wrapped.</h2><p>See what our coffee community brewed, loved and discovered this year.</p></div><button id="publicStart">Explore our year →</button></article><article class="entry personal"><div><div class="tag">02 / Impact Coffee Club exclusive</div><h2>Your coffee. Your year.</h2><p>Your bags, favourite coffee, discoveries and coffee identity. Just for ICC members.</p></div><button class="pink" id="personalStart">Find my Wrapped →</button></article></div></section>
-<section id="coffeeShowcase" class="coffee-showcase" aria-labelledby="coffeeShowcaseTitle"><div class="coffee-showcase-head"><div><span class="tag">THE BAGS BEHIND THE BIG YEAR</span><h2 id="coffeeShowcaseTitle">Meet your coffee.</h2><p>Blends, single origins and little lots, all on the move. Hover or tap a bag to see what we know about its origin.</p></div><div id="showcaseMascot" class="coffee-showcase-sticker" aria-hidden="true"></div></div><div class="coffee-showcase-controls"><button id="coffeePause" class="outline" type="button" aria-pressed="false">Pause the bags</button><button id="coffeeUp" class="outline" type="button" aria-label="Scroll coffee bags up">↑</button><button id="coffeeDown" class="outline" type="button" aria-label="Scroll coffee bags down">↓</button><span class="coffee-hint">Pick a bag for its origin story ↗</span></div><div id="coffeeWindow" class="coffee-window"><div id="coffeeTrack" class="coffee-track" aria-label="Moving coffee bag carousel"></div></div><div id="originCard" class="origin-card" aria-live="polite"></div></section>
-<section id="gate" class="notice" hidden><div class="tag">ICC member access</div><h2>Your Wrapped is yours.</h2><p>Enter the email listed on your Impact Coffee Club record to preview your coffee story.</p><form id="memberAccessForm" class="controls"><div class="field"><label for="memberEmail">Moyee email</label><input id="memberEmail" type="email" autocomplete="email" required></div><button class="pink" type="submit">Open my Wrapped →</button></form><p class="msg" id="memberAccessMsg" role="status">Local preview only: emails are matched against a CSV loaded into this browser. This does not verify identity; never publish the private CSV.</p><div class="actions"><button id="gateAdmin" hidden>Open admin test mode</button><button class="outline" id="gatePublic">Explore community Wrapped</button><button class="outline" id="gateHome">Home</button></div></section>
+<section id="home" class="home"><div class="hero"><div class="tag">MOYEE COFFEE / YEAR IN REVIEW / 2026</div><div><h1>Good coffee.<span>Big year.</span></h1><p>Every bag had a story. Every cup was part of something bigger.</p><button id="heroIccStart" class="coffee-showcase-jump" type="button">ICC members: exclusive Wrapped →</button></div><div class="hero-gallery" id="heroGallery" aria-hidden="true"></div><div class="hero-mascot" id="heroMascot" aria-hidden="true"></div><button id="heroStart">Unwrap the year ↗</button><button id="heroCarouselToggle" class="outline hero-carousel-toggle" type="button" aria-pressed="false">Pause products</button></div><div class="aside"><article class="entry public"><div><div class="tag">01 / Open to everyone</div><h2>Moyee Ireland Wrapped.</h2><p>See what our coffee community brewed, loved and discovered this year.</p></div><button id="publicStart">Explore our year →</button></article><article class="entry personal"><div><div class="tag">02 / Impact Coffee Club exclusive</div><h2>Your coffee. Your year.</h2><p>Your bags, favourite coffee, discoveries and coffee identity. Just for ICC members.</p></div><button class="pink" id="personalStart">Find my Wrapped →</button></article></div></section>
+<section id="coffeeShowcase" class="coffee-showcase" aria-labelledby="coffeeShowcaseTitle"><div class="coffee-showcase-head"><div><span class="tag">THE BAGS BEHIND THE BIG YEAR</span><h2 id="coffeeShowcaseTitle">Meet the coffees of the year.</h2><p>Blends, single origins and little lots, all on the move. Hover over or tap a bag to see available country and origin details.</p></div><div id="showcaseMascot" class="coffee-showcase-sticker" aria-hidden="true"></div></div><div class="coffee-showcase-controls"><button id="coffeeUp" class="outline" type="button" aria-label="Scroll coffee bags up">↑</button><button id="coffeeDown" class="outline" type="button" aria-label="Scroll coffee bags down">↓</button><span class="coffee-hint">Hover or choose a bag for details ↗</span></div><div id="coffeeWindow" class="coffee-window"><div id="coffeeTrack" class="coffee-track" aria-label="Moving coffee bag carousel"></div></div><div id="originCard" class="origin-card" aria-live="polite"></div></section>
+<section id="gate" class="notice" hidden><div class="tag">ICC member access</div><h2>Your Wrapped is yours.</h2><p>Enter your ICC email and the personal access code from your Wrapped email.</p><form id="memberAccessForm" class="controls"><div class="field"><label for="memberEmail">ICC email address</label><input id="memberEmail" type="email" autocomplete="email" required></div><div class="field"><label for="memberCode">Your personal access code</label><input id="memberCode" type="password" autocomplete="off" required maxlength="128"></div><button class="pink" type="submit">Open my Wrapped →</button></form><p class="msg" id="memberAccessMsg" role="status">Your access code is personal to you.</p><div class="actions"><button id="gateAdmin" hidden>Open admin test mode</button><button class="outline" id="gatePublic">Explore community Wrapped</button><button class="outline" id="gateHome">Home</button></div></section>
 <section id="story" class="storyshell" hidden><div class="storyhead"><button class="outline" id="homeBtn">← Home</button><div class="progress" id="progress" aria-label="Story chapters"></div><button class="outline" id="switchBtn">My Wrapped ↗</button></div><article id="stage" class="stage" tabindex="-1" aria-live="polite"></article><div class="storynav"><button class="outline" id="prev">← Back</button><span class="center" id="stepText"></span><button id="next">Next →</button></div></section>
 <footer class="foot"><span><a href="https://cleanclaims.ai/moyeecoffee/claims" target="_blank" rel="noopener noreferrer">Claims</a> · <a href="https://www.moyeecoffee.com/impact-report" target="_blank" rel="noopener noreferrer">Impact report</a></span></footer></main>
 <script>
-const DATA={
-  "reporting_period": {
-    "start": "2026-01-01",
-    "end": "2026-12-03",
-    "timezone": "Europe/Dublin"
-  },
-  "cohort": "Active ICC coffee subscribers as of 2026-12-03; geography not verifiable in exports",
-  "active_members": 239,
-  "members_with_positive_net_unit_orders": 233,
-  "members_with_explicit_coffee_weight": 223,
-  "positive_net_unit_orders": 1973,
-  "standalone": {
-    "grams": 2230800,
-    "bags": 3188
-  },
-  "icc_weight_totals": {
-    "explicit_g": 2331300,
-    "explicit_bags": 3590,
-    "catalogue_estimate_g": 63250,
-    "scenario_only_g": 66500
-  },
-  "all_store_weight_totals": {
-    "explicit_g": 3900750,
-    "explicit_bags": 6757,
-    "catalogue_estimate_g": 242500,
-    "scenario_only_g": 172000
-  },
-  "all_store_scope": "All channels; not additive to ICC and not verified Ireland-only",
-  "icc_estimated_cups_at_15g": 155420,
-  "icc_rankings": [
-    {
-      "Product": "Triple Blend",
-      "grams": 573750,
-      "bags": 787.0,
-      "net_sale_units": 787
-    },
-    {
-      "Product": "Double Blend",
-      "grams": 531750,
-      "bags": 646.0,
-      "net_sale_units": 646
-    },
-    {
-      "Product": "Single Origin",
-      "grams": 524750,
-      "bags": 672.0,
-      "net_sale_units": 672
-    },
-    {
-      "Product": "Dark Roast",
-      "grams": 449250,
-      "bags": 739.0,
-      "net_sale_units": 739
-    },
-    {
-      "Product": "Ethiopia Bundle",
-      "grams": 56250,
-      "bags": 225.0,
-      "net_sale_units": 75
-    },
-    {
-      "Product": "Moyee Coffee Decaf",
-      "grams": 48250,
-      "bags": 97.0,
-      "net_sale_units": 97
-    },
-    {
-      "Product": "Kenya Bundle",
-      "grams": 44250,
-      "bags": 177.0,
-      "net_sale_units": 59
-    },
-    {
-      "Product": "Kenyan Triple 450gr",
-      "grams": 29700,
-      "bags": 66.0,
-      "net_sale_units": 66
-    },
-    {
-      "Product": "Kenyan Single 450gr",
-      "grams": 19350,
-      "bags": 43.0,
-      "net_sale_units": 43
-    },
-    {
-      "Product": "Microlot Series: Misadhi",
-      "grams": 11000,
-      "bags": 14.0,
-      "net_sale_units": 14
-    },
-    {
-      "Product": "Microlot Series: Kamavindi",
-      "grams": 11000,
-      "bags": 27.0,
-      "net_sale_units": 27
-    },
-    {
-      "Product": "Microlot Series: Mburugu",
-      "grams": 9250,
-      "bags": 26.0,
-      "net_sale_units": 26
-    },
-    {
-      "Product": "Microlot Series: Riverhut",
-      "grams": 7500,
-      "bags": 30.0,
-      "net_sale_units": 30
-    },
-    {
-      "Product": "Single Origin - Tanzania",
-      "grams": 2500,
-      "bags": 3.0,
-      "net_sale_units": 3
-    },
-    {
-      "Product": "Microlot Series: Muhindi",
-      "grams": 2250,
-      "bags": 5.0,
-      "net_sale_units": 5
-    },
-    {
-      "Product": "Microlot Series: Ziwa",
-      "grams": 1750,
-      "bags": 6.0,
-      "net_sale_units": 6
-    },
-    {
-      "Product": "Microlot Series: Ka Irima",
-      "grams": 1500,
-      "bags": 2.0,
-      "net_sale_units": 2
-    },
-    {
-      "Product": "Microlot Series: KiQwetu",
-      "grams": 1250,
-      "bags": 4.0,
-      "net_sale_units": 4
-    },
-    {
-      "Product": "Microlot Series: Emma",
-      "grams": 1250,
-      "bags": 5.0,
-      "net_sale_units": 5
-    },
-    {
-      "Product": "Microlot Series: El Mirante",
-      "grams": 1000,
-      "bags": 2.0,
-      "net_sale_units": 2
-    },
-    {
-      "Product": "Microlot Series: Mururi",
-      "grams": 1000,
-      "bags": 4.0,
-      "net_sale_units": 4
-    },
-    {
-      "Product": "Microlot Series: Sakami",
-      "grams": 1000,
-      "bags": 4.0,
-      "net_sale_units": 4
-    },
-    {
-      "Product": "Microlot Series: Lion Hills 3.0",
-      "grams": 750,
-      "bags": 2.0,
-      "net_sale_units": 2
-    },
-    {
-      "Product": "Microlot Series: Kahoya",
-      "grams": 500,
-      "bags": 2.0,
-      "net_sale_units": 2
-    },
-    {
-      "Product": "Microlot Series: Nandi",
-      "grams": 500,
-      "bags": 2.0,
-      "net_sale_units": 2
-    }
-  ],
-  "all_store_rankings": [
-    {
-      "Product": "Triple Blend",
-      "grams": 945750,
-      "bags": 1458.0,
-      "net_sale_units": 1458.0
-    },
-    {
-      "Product": "Double Blend",
-      "grams": 799000,
-      "bags": 1096.0,
-      "net_sale_units": 1096.0
-    },
-    {
-      "Product": "Single Origin",
-      "grams": 784750,
-      "bags": 1108.0,
-      "net_sale_units": 1108.0
-    },
-    {
-      "Product": "Dark Roast",
-      "grams": 688250,
-      "bags": 1152.0,
-      "net_sale_units": 1152.0
-    },
-    {
-      "Product": "Moyee Coffee Decaf",
-      "grams": 144500,
-      "bags": 359.0,
-      "net_sale_units": 359.0
-    },
-    {
-      "Product": "Ethiopia Bundle",
-      "grams": 103500,
-      "bags": 414.0,
-      "net_sale_units": 138.0
-    },
-    {
-      "Product": "Kenyan Single 450gr",
-      "grams": 81450,
-      "bags": 181.0,
-      "net_sale_units": 181.0
-    },
-    {
-      "Product": "Kenyan Triple 450gr",
-      "grams": 71550,
-      "bags": 159.0,
-      "net_sale_units": 159.0
-    },
-    {
-      "Product": "Kenya Bundle",
-      "grams": 63000,
-      "bags": 252.0,
-      "net_sale_units": 84.0
-    },
-    {
-      "Product": "Microlot Series: Riverhut",
-      "grams": 24250,
-      "bags": 72.0,
-      "net_sale_units": 72.0
-    },
-    {
-      "Product": "Microlot Series: Kamavindi",
-      "grams": 23000,
-      "bags": 61.0,
-      "net_sale_units": 61.0
-    },
-    {
-      "Product": "Microlot Series: Mburugu",
-      "grams": 21750,
-      "bags": 62.0,
-      "net_sale_units": 62.0
-    },
-    {
-      "Product": "Double Blend Bulk Order",
-      "grams": 16000,
-      "bags": 16.0,
-      "net_sale_units": 2.0
-    },
-    {
-      "Product": "Microlot Series: Lion Hills 3.0",
-      "grams": 13000,
-      "bags": 39.0,
-      "net_sale_units": 39.0
-    },
-    {
-      "Product": "Microlot Series: Ziwa",
-      "grams": 11750,
-      "bags": 41.0,
-      "net_sale_units": 41.0
-    },
-    {
-      "Product": "Single Origin - Tanzania",
-      "grams": 11500,
-      "bags": 25.0,
-      "net_sale_units": 25.0
-    },
-    {
-      "Product": "Microlot Series: Misadhi",
-      "grams": 11000,
-      "bags": 14.0,
-      "net_sale_units": 14.0
-    },
-    {
-      "Product": "Microlot Series: Piko",
-      "grams": 11000,
-      "bags": 32.0,
-      "net_sale_units": 32.0
-    },
-    {
-      "Product": "Microlot Series: Ka Irima",
-      "grams": 10750,
-      "bags": 27.0,
-      "net_sale_units": 27.0
-    },
-    {
-      "Product": "Microlot Series: El Mirante",
-      "grams": 8500,
-      "bags": 23.0,
-      "net_sale_units": 23.0
-    },
-    {
-      "Product": "Single Origin Bulk Order",
-      "grams": 8000,
-      "bags": 8.0,
-      "net_sale_units": 1.0
-    },
-    {
-      "Product": "Microlot Series: KiQwetu",
-      "grams": 8000,
-      "bags": 29.0,
-      "net_sale_units": 29.0
-    },
-    {
-      "Product": "Microlot Series: Emma",
-      "grams": 7750,
-      "bags": 25.0,
-      "net_sale_units": 25.0
-    },
-    {
-      "Product": "Microlot Series: Muhindi",
-      "grams": 7000,
-      "bags": 21.0,
-      "net_sale_units": 21.0
-    },
-    {
-      "Product": "Microlot Series: Kahoya",
-      "grams": 6250,
-      "bags": 23.0,
-      "net_sale_units": 23.0
-    },
-    {
-      "Product": "Microlot Series: Nandi",
-      "grams": 5750,
-      "bags": 19.0,
-      "net_sale_units": 19.0
-    },
-    {
-      "Product": "Microlot Series: Mururi",
-      "grams": 5000,
-      "bags": 14.0,
-      "net_sale_units": 14.0
-    },
-    {
-      "Product": "Microlot Series: Sakami",
-      "grams": 4000,
-      "bags": 15.0,
-      "net_sale_units": 15.0
-    },
-    {
-      "Product": "Single Origin - Kenya",
-      "grams": 3250,
-      "bags": 6.0,
-      "net_sale_units": 6.0
-    },
-    {
-      "Product": "Microlot Series: Kolobus",
-      "grams": 1500,
-      "bags": 6.0,
-      "net_sale_units": 6.0
-    }
-  ],
-  "origin_breakdown_standalone_grams": {
-    "Conflicting origin — confirmation needed": 449250,
-    "Ethiopia (current catalogue)": 531750,
-    "Kenya (current catalogue)": 17750,
-    "Kenya — product name only": 49050,
-    "Kiambu — country not explicit in catalogue": 1250,
-    "Mixed: Kenya / Uganda (current catalogue)": 573750,
-    "Origin not verified": 79750,
-    "Peru (current catalogue)": 1000,
-    "Tanzania (current catalogue)": 2500,
-    "Variable origin — historical allocation needed": 524750
-  },
-  "notes": [
-    "Explicit weights use sold variant size including explicit multipacks. Catalogue estimates and extrapolated scenarios are excluded from explicit totals.",
-    "Historical origin assignments, monthly timing, member join dates, country, and individual FairChain attribution not available in provided exports.",
-    "Rankings retain product names; bundle weights are not assigned to constituent coffees."
-  ]
-};
 const $=id=>document.getElementById(id); const fmt=n=>Number(n||0).toLocaleString('en-IE',{maximumFractionDigits:2}); const kg=n=>fmt(n/1000); const num=n=>Number(n)||0; const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); const nameOf=m=>String(m.name||'').trim().split(/\s+/)[0]||'Moyeesta'; const clean=s=>String(s||'').replace(/^Microlot Series:\s*/,'');
 let members=[],current=null,mode='public',scenes=[],step=0,adminOpen=false,view='home';
-const LOCAL_ADMIN_EMAIL='allan@moyeecoffee.com';
 $('adminToggle').hidden=true;
+const signOut=document.createElement('button'); signOut.type='button'; signOut.className='outline topbutton'; signOut.textContent='Sign out'; signOut.hidden=true; $('adminToggle').insertAdjacentElement('beforebegin',signOut);
+const accessSubmit=$('memberAccessForm').querySelector('button[type="submit"]');
+let signedRole=null,authGeneration=0;
+async function api(path,body){const res=await fetch(path,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});let data;try{data=await res.json()}catch{throw Error('The hosted service is unavailable. Try again shortly.')}if(!res.ok)throw Error(data.error||'Access unavailable.');return data;}
+function clearPrivate(){authGeneration++;signedRole=null;current=null;members=[];scenes=[];step=0;mode='public';$('stage').replaceChildren();$('progress').replaceChildren();memberOpeningImageHistory.clear();$('members').replaceChildren();$('search').value='';$('memberEmail').value='';$('memberCode').value='';toggleAdmin(false);signOut.hidden=true;show('home');}
+signOut.onclick=async()=>{signOut.disabled=true;try{await api('/api/logout',{});clearPrivate()}catch{alert('Could not sign out. Please try again.')}finally{signOut.disabled=false}};
+window.addEventListener('pageshow',event=>{if(event.persisted){clearPrivate();}});
 const DEFAULT_HERO_ANIMATION={size:100,duration:10,rotation:8,density:4};
 let heroAnimation={...DEFAULT_HERO_ANIMATION},disabledHeroProducts=new Set(),heroNextTimer=null,heroRun=0,heroLastCoffee=null,heroPaused=false,heroMobile=window.innerWidth<750;
 
@@ -647,7 +284,6 @@ const BASE_PRODUCTS=[{"name": "Cold Brew Coffee - Original Black", "category": "
 const HISTORIC_COFFEE_PRODUCTS=[
  {name:"Microlot Series: Blue Mountain",category:"Individual microlot"},
  {name:"Winter Microlot",category:"Individual microlot"},
- {name:"Christmas Microlot: Neri",category:"Individual microlot"},
  {name:"Microlot Series: Gaga Estate",category:"Individual microlot"},
  {name:"Microlot Series: Lion Hills 2.0",category:"Individual microlot"},
  {name:"Microlot Series: Manyeki",category:"Individual microlot"},
@@ -672,50 +308,25 @@ const LOCAL_PRODUCT_IMAGES={
  "Microlot Series: Kolobus":"microlot-series-kolobus-01.webp","Microlot Series: Lion Hills 2.0":"microlot-series-lion-hill-2-0-01.webp","Microlot Series: Lion Hills 3.0":"microlot-series-lion-hills-3-0-01.webp",
  "Microlot Series: Manyeki":"microlot-series-manyeki-01.webp","Microlot Series: Mburugu":"microlot-series-mburugu-01.webp","Microlot Series: Misadhi":"microlot-series-mishadi-01.webp",
  "Microlot Series: Mugo":"microlot-series-mugo-01.webp","Microlot Series: Muhindi":"microlot-series-muhindi-01.webp","Microlot Series: Mururi":"microlot-series-mururi-01.webp",
- "Microlot Series: Nandi":"microlot-series-nandi-01.webp","Christmas Microlot: Neri":"microlot-series-neri-01.webp","Microlot Series: Nyagah Farm":"microlot-series-nyagah-farm-01.webp",
+ "Microlot Series: Nandi":"microlot-series-nandi-01.webp","Microlot Series: Nyagah Farm":"microlot-series-nyagah-farm-01.webp",
  "Microlot Series: Piko":"microlot-series-piko-01.webp","Microlot Series: Riverhut":"microlot-series-riverhut-01.webp","Microlot Series: Sakami":"microlot-series-sakami-01.webp","Microlot Series: Ziwa":"microlot-series-ziwa-01.webp",
  "Taster Pack: Gaga Estate Microlot":"taster-pack-gaga-estate-microlot-01.webp"
 };
 const PRODUCT_IMAGE_FILES=new Set(Object.values(LOCAL_PRODUCT_IMAGES));
-const localImagePath=name=>{const file=LOCAL_PRODUCT_IMAGES[name];return PRODUCT_IMAGE_FILES.has(file)?`images/products/${encodeURI(file)}`:''};
-const COFFEE_ORIGINS={
- "Christmas Microlot: Neri":{country:"Unconfirmed",region:"Unconfirmed",verification:"Needs confirmation",note:"Origin details are awaiting confirmation."},
- "Dark Roast":{country:"Ethiopia*",region:"Mizan Farm, Southwestern Ethiopia",verification:"Conflicting listings · UK Direct to Consumer +1",note:"The supplied bag image labels the coffee Africa/Uganda & Rwanda, which also conflicts with the Ethiopia listing. Treat this origin as provisional until resolved."},
- "Double Blend":{country:"Ethiopia",region:"Limu & Jimma",verification:"Confirmed · Moyee Coffee"},
- "Triple Blend":{country:"Kenya & Uganda*",region:"Multiple East African growing regions",verification:"Historical composition varies",note:"The blend composition may vary by historical lot."},
- "Microlot Series: El Mirante":{country:"Peru",region:"Calca, Cusco",verification:"Confirmed · Moyee Coffee"},
- "Microlot Series: Gaga Estate":{country:"Kenya",region:"Nandi County",verification:"External farm reference · Ruiru washed – Parallel Roasters",note:"External reference; not confirmed by Moyee."},
- "Microlot Series: Ka Irima":{country:"Kenya",region:"Gatanga, Murang'a County",verification:"Confirmed · Moyee Coffee"},
- "Microlot Series: Kahoya":{country:"Kenya",region:"Kiambu County",verification:"Confirmed · Moyee Coffee"},
- "Microlot Series: Kamavindi":{country:"Kenya",region:"Embu County",verification:"Confirmed by producer · Kamavindi Coffee"},
- "Microlot Series: KiQwetu":{country:"Kenya",region:"Sigowet-Soin, Kericho County",verification:"Moyee catalogue"},
- "Microlot Series: Kolobus":{country:"Kenya",region:"Kaisagat, Mt. Elgon, Trans Nzoia County",verification:"Moyee catalogue"},
- "Microlot Series: Lion Hills 2.0":{country:"Kenya",region:"Tinderet, Nandi County",verification:"Producer reference · edition unverified · Lion Hills Coffee",note:"Location is a producer reference; this edition is unverified."},
- "Microlot Series: Lion Hills 3.0":{country:"Kenya",region:"Tinderet, Nandi County",verification:"Moyee catalogue and producer · Lion Hills Coffee"},
- "Microlot Series: Manyeki":{country:"Kenya",region:"Nyeri County",verification:"Probable farm match · Intelligentsia Coffee",note:"Farm match is probable, not confirmed."},
- "Microlot Series: Mburugu":{country:"Kenya",region:"South Imenti, Meru County",verification:"Confirmed · Moyee Coffee"},
- "Microlot Series: Misadhi":{country:"Kenya",region:"Rongo, Migori County; also sources from Homa Bay and Kisii",verification:"Moyee catalogue"},
- "Microlot Series: Mugo":{country:"Kenya",region:"Sagana",verification:"Country confirmed; region provisional · Moyee Coffee +1"},
- "Microlot Series: Muhindi":{country:"Kenya",region:"Kirinyaga County",verification:"Moyee catalogue"},
- "Microlot Series: Mururi":{country:"Kenya",region:"Central Highlands",verification:"Moyee catalogue"},
- "Microlot Series: Nandi":{country:"Likely Kenya",region:"Unconfirmed",verification:"Needs confirmation",note:"Country is likely but has not been confirmed."},
- "Microlot Series: Nyagah Farm":{country:"Unconfirmed",region:"Unconfirmed",verification:"Needs confirmation",note:"Moyee listing is inaccessible."},
- "Microlot Series: Piko":{country:"Kenya",region:"Nyeri County",verification:"Moyee catalogue"},
- "Microlot Series: Riverhut":{country:"Kenya",region:"Mururi, Kirinyaga County",verification:"Confirmed · Moyee Coffee"},
- "Microlot Series: Sakami":{country:"Kenya",region:"Berbeton, Mt. Elgon, Kitale",verification:"Moyee catalogue"},
- "Microlot Series: Ziwa":{country:"Kenya",region:"Nyeri County",verification:"Moyee catalogue"},
- "Moyee Coffee Decaf":{country:"Honduras",region:"Not specified",verification:"Moyee Netherlands listing; Irish batch unverified",note:"Country reference is from the Netherlands listing; the Irish batch is unverified. Product reference: Dark 1KG."},
- "Single Origin":{country:"Varies by release",note:"Historical origin allocation is unavailable in the supplied data."},
- "Kenyan Single 450gr":{country:"Kenya"},
- "Kenyan Triple 450gr":{country:"Kenya"},
- "Single Origin - Kenya":{country:"Kenya"},
- "Single Origin - Tanzania":{country:"Tanzania"},
- "Single: Ethiopia":{country:"Ethiopia",region:"Beletta Forest, Limu",verification:"Confirmed · Moyee Coffee"},
- "Single: Kenya":{country:"Kenya",region:"Kiambu County",verification:"Moyee catalogue"},
- "Single: Tanzania":{country:"Tanzania",region:"Slopes of Kilimanjaro and Mount Meru",verification:"Moyee catalogue"}
+const COFFEE_DETAILS={
+ "Double Blend":{country:"Ethiopia",origin:"Limu & Jimma"},
+ "Microlot Series: El Mirante":{country:"Peru",origin:"Calca, Cusco"},
+ "Microlot Series: Ka Irima":{country:"Kenya",origin:"Gatanga, Murang'a County"},
+ "Microlot Series: Kahoya":{country:"Kenya",origin:"Kiambu County"},
+ "Microlot Series: Kamavindi":{country:"Kenya",origin:"Embu County"},
+ "Microlot Series: Mburugu":{country:"Kenya",origin:"South Imenti, Meru County"},
+ "Microlot Series: Mugo":{country:"Kenya"},
+ "Microlot Series: Riverhut":{country:"Kenya",origin:"Homa Bay County, western Kenya"},
+ "Single: Ethiopia":{country:"Ethiopia",origin:"Beletta Forest, Limu"}
 };
+const localImagePath=name=>{const file=LOCAL_PRODUCT_IMAGES[name];return PRODUCT_IMAGE_FILES.has(file)?`images/products/${encodeURI(file)}`:''};
 const EXCLUDED_BAG_TERMS=/bundle|taster|multi[\s-]*pack|bulk[\s-]*order|subscription|capsule|cold[\s-]*brew|drip[\s-]*coffee|machine|accessor|gift/i;
-const EXCLUDED_BAG_PRODUCTS=new Set(["Microlot Series: Emma","Winter Microlot","Microlot Series: Blue Mountain","Single Origin","Single Origin - Kenya","Single Origin - Tanzania","Kenyan Single 450gr","Kenyan Triple 450gr"]);
+const EXCLUDED_BAG_PRODUCTS=new Set(["Microlot Series: Emma","Winter Microlot","Christmas Microlot: Neri","Microlot Series: Blue Mountain","Single Origin","Single Origin - Kenya","Single Origin - Tanzania","Kenyan Single 450gr","Kenyan Triple 450gr"]);
 function isEligibleBaggedCoffee(name,category){return (category==="Coffee"||category==="Individual microlot")&&!EXCLUDED_BAG_TERMS.test(name)}
 function isHomepageBagCoffee(name,category){return isEligibleBaggedCoffee(name,category)&&!EXCLUDED_BAG_PRODUCTS.has(name)}
 function eligibleCoffeeNames(){return [...assetProducts].filter(([name,category])=>isHomepageBagCoffee(name,category)).map(([name])=>name).sort((a,b)=>a.localeCompare(b))}
@@ -724,6 +335,7 @@ function isMachine(name){return /^(Moccamaster|JURA)\b/i.test(name)}
 function placeholderProduct(name){let machine=isMachine(name);if(machine){if(/^JURA/i.test(name))return `<svg class="placeholder" viewBox="0 0 100 120" aria-hidden="true"><rect x="20" y="7" width="60" height="99" rx="8" fill="#181717" stroke="#fff5e8" stroke-width="2"/><rect x="29" y="17" width="42" height="22" rx="3" fill="#c7b5f6"/><path d="M50 43v14" stroke="#fff5e8" stroke-width="4"/><rect x="35" y="65" width="29" height="24" rx="3" fill="#f9dd46"/><path d="M64 70q14 0 8 11h-8" fill="none" stroke="#f9dd46" stroke-width="4"/><rect x="16" y="106" width="68" height="5" rx="2" fill="#181717"/></svg>`;return `<svg class="placeholder" viewBox="0 0 100 120" aria-hidden="true"><rect x="10" y="7" width="82" height="9" rx="2" fill="#181717"/><rect x="13" y="16" width="20" height="90" rx="3" fill="${name===forestProduct?'#326747':'#c7b5f6'}" stroke="#181717" stroke-width="2"/><rect x="40" y="21" width="41" height="29" rx="3" fill="#fff5e8" stroke="#181717" stroke-width="2"/><path d="M46 51h31l-8 13H54z" fill="#181717"/><path d="M50 70h22l8 27q-20 12-38 0z" fill="#fff5e8" stroke="#181717" stroke-width="2"/><path d="M46 88h30l4 9q-20 12-38 0z" fill="#a96b35"/><path d="M77 76q19 0 8 15h-7" fill="none" stroke="#181717" stroke-width="3"/><rect x="8" y="105" width="85" height="6" rx="2" fill="#181717"/></svg>`}return `<svg class="placeholder" viewBox="0 0 100 120" aria-hidden="true"><path d="M20 5H80L87 113H13Z" fill="#fff5e8" stroke="#181717" stroke-width="2.5" stroke-dasharray="5 3"/><path d="M20 15H80" stroke="#181717" stroke-width="2.5"/><rect x="24" y="36" width="52" height="49" rx="2" fill="#d8d1cc" stroke="#181717" stroke-width="2" stroke-dasharray="4 3"/><text x="50" y="55" font-size="9" font-weight="900" text-anchor="middle" fill="#181717">PHOTO</text><text x="50" y="69" font-size="9" font-weight="900" text-anchor="middle" fill="#181717">NEEDED</text></svg>`}
 function productVisual(name){const image=productImages.get(name)||localImagePath(name),placeholder=image?'' :`${placeholderProduct(name)}${isMachine(name)?'':`<span class="product-placeholder-name">${safe(clean(name).toUpperCase().slice(0,22))}</span>`}`;return `<span class="product-visual" data-product="${safe(name)}">${image?`<img alt="${safe(clean(name))} product photo" src="${image}">`:placeholder}</span>`}
 function gallery(names,hero=false,modifier=''){let unique=[...new Set(names)].filter(Boolean);if(!unique.length)return '';return `<div class="product-gallery ${hero?'hero-product':''} ${modifier}">${unique.map((name,i)=>`<figure class="product-tile" style="animation-delay:${i*85}ms">${productVisual(name)}<figcaption>${safe(clean(name))}</figcaption></figure>`).join('')}</div>`}
+function podium(names){const [winner,...otherNames]=names;return `<div class="coffee-podium" aria-label="Coffee favourites in ranked order"><div class="podium-winner"><span class="product-visual"><img src="images/triple-winner.webp" alt="Kenya Triple winning coffee"></span><h3>${safe(clean(winner))}</h3></div><ol class="podium-rest">${otherNames.map(name=>`<li class="podium-item">${productVisual(name)}<h3>${safe(clean(name))}</h3></li>`).join('')}</ol></div>`}
 function shuffledCoffee(names){let deck=[...names];for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}if(deck.length>1&&deck[0]===heroLastCoffee)[deck[0],deck[1]]=[deck[1],deck[0]];return deck}
 function clearHeroCascade(){heroRun++;if(heroNextTimer!==null){clearTimeout(heroNextTimer);heroNextTimer=null}$('heroGallery').replaceChildren()}
 function startHeroCascade(replay=false){
@@ -785,72 +397,74 @@ function syncImageSlots(root){root.querySelectorAll('.image-slot-image').forEach
 document.addEventListener('load',event=>updateImageSlot(event.target),true);document.addEventListener('error',event=>updateImageSlot(event.target),true);
 $('heroMascot').innerHTML=mascotArt();$('showcaseMascot').innerHTML=mascotArt();const heroBackdrop=document.createElement('div');heroBackdrop.id='heroBackdrop';heroBackdrop.className='hero-backdrop';heroBackdrop.setAttribute('aria-hidden','true');heroBackdrop.innerHTML=imageSlot('hero1.webp','Homepage hero background','background');$('home').querySelector('.hero').append(heroBackdrop);syncImageSlots(heroBackdrop);syncHeroAnimationInputs();updateAssets(false);
 
-function parseCSV(text){let rows=[],row=[],field='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){field+='"';i++}else q=!q;}else if(c===','&&!q){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(x=>x!==''))rows.push(row);row=[];field=''}else field+=c;}if(field||row.length){row.push(field);rows.push(row)}if(q)throw Error('Unclosed quote in CSV');const headers=rows.shift().map(x=>x.replace(/^\uFEFF/,''));if(!['name','email','explicit_total_grams','explicit_total_bags','standalone_product_breakdown'].every(x=>headers.includes(x)))throw Error('Choose member_wrapped_PRIVATE.csv from the data engine.');return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??''])))}
-function toggleAdmin(force){adminOpen=force??!adminOpen;$('admin').hidden=!adminOpen;$('adminToggle').hidden=!adminOpen;$('adminToggle').setAttribute('aria-expanded',String(adminOpen));$('adminToggle').textContent=adminOpen?'Close admin mode':'Admin test mode';}
-let adminSearchSequence=0;
-async function refreshMembers(){const q=$('search').value.trim().toLowerCase(),sel=$('members');if(window.MOYEE_AUTH_MODE==='shopify'){const sequence=++adminSearchSequence;if(q.length<2){members=[];sel.replaceChildren(new Option('Type at least 2 characters',''));sel.disabled=true;$('preview').disabled=true;$('adminMsg').textContent='Search by at least 2 characters to find an ICC member.';return}sel.replaceChildren(new Option('Searching…',''));sel.disabled=true;$('preview').disabled=true;$('adminMsg').textContent='Searching verified member records…';try{const response=await fetch(`/api/admin/members?q=${encodeURIComponent(q)}`,{credentials:'same-origin'});if(!response.ok)throw Error(response.status===403?'This verified account is not authorized for admin search.':'Member search failed. Please try again.');const results=await response.json();if(sequence!==adminSearchSequence)return;members=results;sel.replaceChildren(new Option(results.length?'Select a member…':'No matching members',''));for(const record of results)sel.add(new Option(`${record.name||'(No name)'} — ${record.email}`,String(record.id)));sel.disabled=!results.length;$('preview').disabled=true;$('adminMsg').textContent=`${results.length} matching member${results.length===1?'':'s'} found.`}catch(error){if(sequence!==adminSearchSequence)return;sel.replaceChildren(new Option('Search unavailable',''));sel.disabled=true;$('preview').disabled=true;$('adminMsg').textContent=error instanceof Error?error.message:'Member search failed.'}return}const matching=members.map((m,i)=>({m,i})).filter(({m})=>`${m.name} ${m.email}`.toLowerCase().includes(q));sel.replaceChildren(new Option(matching.length?'Select a member…':'No matching members',''));for(let {m,i} of matching)sel.add(new Option(`${m.name||'(No name)'} — ${m.email}`,String(i)));sel.disabled=!matching.length;$('preview').disabled=true;$('adminMsg').textContent=`${matching.length} of ${members.length} members available · browser session only.`;}
-$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const loaded=parseCSV(await f.text());if(!loaded.length)throw Error('CSV has no member rows.');members=loaded;for(let m of loaded){for(let field of ['standalone_product_breakdown','home_machine_breakdown']){try{for(let n of Object.keys(JSON.parse(m[field]||'{}')))if(!assetProducts.has(n))assetProducts.set(n,isMachine(n)?'Home machine':'Additional product')}catch{}}}updateAssets(false);current=null;$('search').disabled=false;$('clear').disabled=false;refreshMembers();if(view==='story'&&mode==='personal')show('gate');}catch(err){$('adminMsg').textContent=err.message;}});$('search').addEventListener('input',refreshMembers);$('members').addEventListener('change',()=>{$('preview').disabled=$('members').value===''});$('preview').addEventListener('click',async()=>{if(window.MOYEE_AUTH_MODE==='shopify'){const id=$('members').value;if(!id)return;try{const response=await fetch(`/api/admin/members/${encodeURIComponent(id)}`,{credentials:'same-origin'});if(!response.ok)throw Error(response.status===403?'This verified account is not authorized to preview members.':'Could not load this member record.');current=await response.json();start('personal')}catch(error){$('adminMsg').textContent=error instanceof Error?error.message:'Could not load this member record.'}return}current=members[Number($('members').value)];if(current)start('personal')});$('clear').addEventListener('click',()=>{members=[];current=null;$('file').value='';$('search').value='';$('search').disabled=true;$('members').replaceChildren(new Option('Load CSV first',''));$('members').disabled=true;$('preview').disabled=true;$('clear').disabled=true;$('adminMsg').textContent='Member records cleared.';if(view==='story'&&mode==='personal')show('home');});
-function show(v){view=v;for(let id of ['home','gate','story','coffeeShowcase'])$(id).hidden=id!==(id==='coffeeShowcase'?'home':v);if(v==='home')startHeroCascade();else clearHeroCascade();window.scrollTo({top:0,behavior:'instant'})}function personal(){if(current&&adminOpen)start('personal');else show('gate')}
-function openShopifyAdmin(){show('home');toggleAdmin(true);$('admin').querySelector('h2').textContent='ICC member search';$('admin').querySelector('p').textContent='Signed in with the verified admin account. Search by name or email to preview a member wrap.';$('file').closest('.field').hidden=true;$('clear').hidden=true;$('assetAdmin').hidden=true;$('search').disabled=false;$('search').placeholder='Search name or email';$('search').value='';$('members').replaceChildren(new Option('Type at least 2 characters',''));$('members').disabled=true;$('preview').hidden=false;$('preview').disabled=true;refreshMembers()}
-async function completeShopifyLogin(){if(window.MOYEE_AUTH_MODE!=='shopify')return;const message=$('memberAccessMsg');message.textContent='You will be redirected to Shopify to verify account ownership before your Wrapped is loaded.';const query=new URLSearchParams(location.search),result=query.get('auth');if(!result)return;history.replaceState(null,'',location.pathname);if(result!=='complete'){show('gate');message.textContent=result==='not-member'?'This verified email does not have an ICC Wrapped record.':result==='unverified'?'Shopify did not verify this email address. Please try again.':'Shopify sign-in could not be completed. Please try again.';return}try{const response=await fetch('/api/me',{credentials:'same-origin'});if(!response.ok)throw Error('Could not load the verified member record. Please sign in again.');const identity=await response.json();if(identity.role==='admin'){openShopifyAdmin();return}if(identity.role!=='member'||!identity.member)throw Error('The verified account has no available ICC record.');current=identity.member;toggleAdmin(false);start('personal')}catch(error){show('gate');message.textContent=error instanceof Error?error.message:'Could not load the verified member record.'}}
-function localMemberAccess(){const email=$('memberEmail').value.trim().toLowerCase(),message=$('memberAccessMsg');if(!email){message.textContent='Enter your email address.';return}if(window.MOYEE_AUTH_MODE==='shopify'){location.href=`/auth/login?login_hint=${encodeURIComponent(email)}`;return}if(email===LOCAL_ADMIN_EMAIL){show('home');toggleAdmin(true);$('adminMsg').textContent=members.length?'Local admin preview opened · browser session only.':'Load the private CSV into this browser to test member records.';return}if(!members.length){message.textContent='No CSV has been loaded in this browser. In local testing, enter the admin email to load the private CSV first.';return}const member=members.find(record=>String(record.email||'').trim().toLowerCase()===email);if(!member){message.textContent='No ICC record matches that email in the loaded CSV.';return}current=member;toggleAdmin(false);start('personal')}
-$('memberAccessForm').addEventListener('submit',event=>{event.preventDefault();localMemberAccess()});
-completeShopifyLogin();
+function toggleAdmin(force){adminOpen=(force??!adminOpen)&&signedRole==='admin';$('admin').hidden=!adminOpen;$('adminToggle').hidden=signedRole!=='admin';$('adminToggle').setAttribute('aria-expanded',String(adminOpen));$('adminToggle').textContent=adminOpen?'Close admin mode':'Admin test mode';}
+let adminSearchSequence=0,searchTimer;
+async function refreshMembers(){if(signedRole!=='admin')return;const q=$('search').value.trim(),sel=$('members'),seq=++adminSearchSequence,g=authGeneration;sel.replaceChildren(new Option(q.length<2?'Type at least 2 characters':'Searching…',''));sel.disabled=true;$('preview').disabled=true;if(q.length<2)return;try{const results=await api('/api/admin/members',{query:q});if(seq!==adminSearchSequence||g!==authGeneration||signedRole!=='admin')return;members=results;sel.replaceChildren(new Option(results.length?'Select a member…':'No matching members',''));for(const r of results)sel.add(new Option(`${r.name||'(No name)'} — ${r.email}`,r.id));sel.disabled=!results.length;$('adminMsg').textContent=`${results.length} matching records.`}catch(e){if(g===authGeneration&&seq===adminSearchSequence)$('adminMsg').textContent=e.message;}}
+$('search').addEventListener('input',()=>{clearTimeout(searchTimer);adminSearchSequence++;$('members').disabled=true;$('preview').disabled=true;searchTimer=setTimeout(refreshMembers,250)});
+$('members').addEventListener('change',()=>{$('preview').disabled=!$('members').value});
+$('preview').onclick=async()=>{const id=$('members').value,g=authGeneration;if(!id||signedRole!=='admin')return;try{const m=await api('/api/admin/members/'+encodeURIComponent(id));if(g!==authGeneration||signedRole!=='admin')return;current=m;toggleAdmin(false);start('personal')}catch(e){if(g===authGeneration)$('adminMsg').textContent=e.message}};
+function show(v){view=v;for(let id of ['home','gate','story','coffeeShowcase'])$(id).hidden=!(id===v||(v==='home'&&id==='coffeeShowcase'));if(v==='home')startHeroCascade();else clearHeroCascade();window.scrollTo({top:0,behavior:'instant'})}
+function personal(){if(signedRole==='admin'){openAdmin();return}if(signedRole==='member'&&current){start('personal');return}show('gate')}
+function openAdmin(){show('home');toggleAdmin(true);$('admin').querySelector('h2').textContent='ICC member search';$('admin').querySelector('p').textContent='Authorised administrator preview. Search by name or email.';$('file').closest('.field').hidden=true;$('clear').hidden=true;$('assetAdmin').hidden=true;$('search').disabled=false;$('search').value='';$('members').replaceChildren(new Option('Type at least 2 characters',''));$('members').disabled=true;$('preview').disabled=true;$('adminMsg').textContent='Search by at least 2 characters.';}
+function acceptIdentity(data){signedRole=data.role;signOut.hidden=false;if(data.role==='admin'){current=null;openAdmin();return}if(data.role!=='member'||!data.member)throw Error('No eligible record.');current=data.member;toggleAdmin(false);start('personal');}
+$('memberAccessForm').addEventListener('submit',async event=>{event.preventDefault();const g=++authGeneration;accessSubmit.disabled=true;$('memberAccessMsg').textContent='Opening your Wrapped…';try{const result=await api('/api/login',{email:$('memberEmail').value,code:$('memberCode').value});if(g!==authGeneration)return;$('memberCode').value='';acceptIdentity(result)}catch(e){if(g===authGeneration)$('memberAccessMsg').textContent=e.message;}finally{accessSubmit.disabled=false;}});
+async function restoreIdentity(){const g=authGeneration;try{const data=await api('/api/me');if(g===authGeneration&&view==='home')acceptIdentity(data)}catch{}}
 const links=`<div class="storylinks"><a href="https://cleanclaims.ai/moyeecoffee/claims" target="_blank" rel="noopener noreferrer">Clean Claims ↗</a><a href="https://www.moyeecoffee.com/impact-report" target="_blank" rel="noopener noreferrer">Impact report ↗</a><a href="https://www.moyeecoffee.com/our-claims" target="_blank" rel="noopener noreferrer">Published proof ↗</a></div>`;
 function mascotArt(){return `<img class="mascot" src="images/beanie%20icon.webp" alt="" aria-hidden="true">`}
 function beanArt(count=22){return `<div class="art" aria-hidden="true"><svg viewBox="0 0 440 150">${Array.from({length:Math.min(count,28)},(_,i)=>{let x=22+(i%14)*30,y=35+Math.floor(i/14)*67;return `<g transform="translate(${x} ${y}) rotate(${(i*37)%120-60})"><g class="bean" style="animation-delay:${i*22}ms"><ellipse rx="12" ry="19" fill="${i%3===0?'#fff5e8':'#181717'}" stroke="#181717" stroke-width="2"/><path d="M0 -15 Q-8 0 0 15" fill="none" stroke="${i%3===0?'#181717':'#ed168c'}" stroke-width="2"/></g></g>`}).join('')}</svg></div>`}
 function thankYouArtwork(){return `<figure class="thankyou-art"><img src="images/2026-wrapped-thankyou.webp" alt="Moyee Wrapped 2026 artwork celebrating the coffee community and impact" loading="lazy"></figure>`}
 function burst(){return `<div class="art mascot-fly" aria-hidden="true"><svg class="mascot-star" style="position:absolute;left:23%;top:20%;width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 1 15 9l8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f9dd46" stroke="currentColor" stroke-width="1.5"/></svg><svg class="mascot-star" style="position:absolute;right:24%;top:28%;width:18px;height:18px" viewBox="0 0 24 24"><path d="M12 1 15 9l8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ed168c" stroke="currentColor" stroke-width="1.5"/></svg><img class="beanie-hero" src="images/beanie%20hero.webp" alt=""></div>${thankYouArtwork()}`}
-function coffeeCard(name,index,total){let category=assetProducts.get(name)||'Coffee',clone=index>=total;return `<button type="button" class="coffee-card" data-coffee="${safe(name)}" aria-label="Show origin details for ${safe(clean(name))}" aria-pressed="false"${clone?' tabindex="-1" aria-hidden="true"':''}><span>${productVisual(name)}</span><span><span class="coffee-card-name">${safe(clean(name))}</span><span class="coffee-card-kind">${safe(category)}</span></span></button>`}
-function showCoffeeOrigin(name){let meta=COFFEE_ORIGINS[name]||{};$('originCard').innerHTML=`<div><span class="origin-label">A little origin story</span><h3>${safe(clean(name))}</h3><p><strong>Country:</strong> ${safe(meta.country||'Not verified in the supplied data')} &nbsp;·&nbsp; <strong>Region:</strong> ${safe(meta.region||'Not verified yet')}</p><p class="origin-note"><strong>Verification:</strong> ${safe(meta.verification||'Not verified')}${meta.note?` · ${safe(meta.note)}`:''}</p></div><div class="origin-mascot" aria-hidden="true">${mascotArt()}</div>`;document.querySelectorAll('.coffee-card').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.coffee===name)))}
+function coffeeCard(name,index,total){let category=assetProducts.get(name)||'Coffee',clone=index>=total;return `<button type="button" class="coffee-card" data-coffee="${safe(name)}" aria-label="Show coffee story for ${safe(clean(name))}" aria-pressed="false"${clone?' tabindex="-1" aria-hidden="true"':''}><span>${productVisual(name)}</span><span><span class="coffee-card-name">${safe(clean(name))}</span><span class="coffee-card-kind">${safe(category)}</span></span></button>`}
+function showCoffeeOrigin(name){const details=COFFEE_DETAILS[name]||{};$('originCard').innerHTML=`<div><span class="origin-label">A little coffee story</span><h3>${safe(clean(name))}</h3><p><strong>Country:</strong> ${safe(details.country||'Not specified')}</p><p><strong>Origin:</strong> ${safe(details.origin||'Not specified')}</p></div><div class="origin-mascot" aria-hidden="true">${mascotArt()}</div>`;document.querySelectorAll('.coffee-card').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.coffee===name)))}
 function renderCoffeeCarousel(){let names=eligibleCoffeeNames();$('coffeeTrack').innerHTML=[...names,...names].map((name,index)=>coffeeCard(name,index,names.length)).join('');if(names.length)showCoffeeOrigin(names[0])}
 function coffeeSelection(e){let card=e.target.closest('.coffee-card[data-coffee]');if(card)showCoffeeOrigin(card.dataset.coffee)}
 $('coffeeWindow').addEventListener('pointerover',coffeeSelection);$('coffeeWindow').addEventListener('focusin',coffeeSelection);$('coffeeWindow').addEventListener('click',coffeeSelection);
-$('coffeePause').onclick=()=>{let paused=$('coffeeWindow').classList.toggle('paused');$('coffeePause').setAttribute('aria-pressed',String(paused));$('coffeePause').textContent=paused?'Resume the bags':'Pause the bags'};
-$('coffeeUp').onclick=()=>{$('coffeeWindow').classList.add('direction-up');$('coffeeWindow').classList.remove('paused');$('coffeePause').setAttribute('aria-pressed','false');$('coffeePause').textContent='Pause the bags'};
-$('coffeeDown').onclick=()=>{$('coffeeWindow').classList.remove('direction-up');$('coffeeWindow').classList.remove('paused');$('coffeePause').setAttribute('aria-pressed','false');$('coffeePause').textContent='Pause the bags'};
+let touchPausedCard=null;
+$('coffeeWindow').addEventListener('click',event=>{const card=event.target.closest('.coffee-card[data-coffee]');if(card&&matchMedia('(hover: none)').matches){touchPausedCard=card;$('coffeeWindow').classList.add('touch-paused')}});
+$('coffeeWindow').addEventListener('touchmove',event=>{if(!touchPausedCard)return;const touch=event.touches[0],target=document.elementFromPoint(touch.clientX,touch.clientY);if(!touchPausedCard.contains(target)){touchPausedCard=null;$('coffeeWindow').classList.remove('touch-paused')}},{passive:true});
+$('coffeeUp').onclick=()=>{$('coffeeWindow').classList.add('direction-up');touchPausedCard=null;$('coffeeWindow').classList.remove('touch-paused')};
+$('coffeeDown').onclick=()=>{$('coffeeWindow').classList.remove('direction-up');touchPausedCard=null;$('coffeeWindow').classList.remove('touch-paused')};
 $('heroCarouselToggle').onclick=()=>setHeroPaused(!heroPaused);
 function bagsArt(){return `<div class="art" aria-hidden="true"><svg viewBox="0 0 440 150">${[0,1,2].map((x,i)=>`<g transform="translate(${82+i*102} ${15+i%2*13}) rotate(${i*12-12} 43 57)"><g class="bean" style="animation-delay:${i*110}ms"><path d="M5 0H82L90 115H-3Z" fill="${['#ed168c','#181717','#fff5e8'][i]}" stroke="#181717" stroke-width="3"/><path d="M4 13H83" stroke="${i===1?'#fff5e8':'#181717'}" stroke-width="3"/><rect x="12" y="34" width="64" height="52" fill="${i===1?'#ed168c':'#f9dd46'}" stroke="#181717" stroke-width="2"/><text x="44" y="56" text-anchor="middle" font-size="13" font-weight="900" fill="#181717">MOYEE</text><path d="M27 72l17-12 17 12" stroke="#181717" stroke-width="3" fill="none"/></g></g>`).join('')}</svg></div>`}
 function bars(items,max){return `<div class="bars">${items.map((x,i)=>`<div class="bar-product-row">${x.product?productVisual(x.product):''}<div class="bar-detail"><div class="barhead"><span>${safe(x.label)}</span><span>${safe(x.value)}</span></div><div class="bartrack"><div class="barfill" style="width:${Math.max(0,Math.min(100,x.n/max*100))}%;animation-delay:${i*90}ms"></div></div></div></div>`).join('')}</div>`}function stat(n,l){return `<div class="stat"><strong>${safe(n)}</strong><span>${safe(l)}</span></div>`}function big(n,unit=''){return `<div class="big" data-count="${Number(n)}">${fmt(n)}${unit?`<small> ${safe(unit)}</small>`:''}</div>`}function statGrid(...v){return `<div class="stats">${v.join('')}</div>`}
 function imageSlot(file,label,variant='inline'){const background=variant==='background';return `<div class="image-slot ${background?'chapter-image-slot-background':'chapter-image-slot-inline'}" data-image-file="${safe(file)}"${background?' aria-hidden="true"':''}><img class="image-slot-image" src="images/${encodeURI(file)}" alt="${background?'':safe(label)}" loading="${background?'eager':'lazy'}"><div class="image-slot-placeholder"><span>Image placeholder</span><strong>${safe(file)}</strong><small>${safe(label)} · add to images/</small></div></div>`}
-function moccamasterWinnerArt(){return `<figure class="moccamaster-winner-art"><img src="images/moccamaster-winner.webp" alt="Moccamaster KBG Select in Forest Green" loading="lazy"></figure><div class="moccamaster-winner-label"><span>Moccamaster KBG Select - Forest Green</span><strong>22 machines sold</strong></div>`}
+function moccamasterWinnerArt(){return `<figure class="moccamaster-winner-art"><img src="images/moccamaster-winner.webp" alt="Moccamaster KBG Select in Forest Green" loading="lazy"><figcaption>Moccamaster KBG Select - Forest Green</figcaption></figure>`}
 function scene(color,label,title,body,foot='',image=''){return {color,label,title,body,foot,image:image||(label==='04 / Your discoveries'?'discoveries1.webp':'')}}
 const MEMBER_OPENING_IMAGES=['youropening1.webp','youropening2.webp','youropening3.webp','youropening4.webp','youropening6.webp','youropening7.webp','youropening8.webp','youropening9.webp','youropening10.webp','youropening11.webp','youropening12.webp'];
 let memberOpeningImageBag=[];
 const memberOpeningImageHistory=new Map();
 function shuffledMemberOpeningImages(){const images=MEMBER_OPENING_IMAGES.slice();for(let i=images.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[images[i],images[j]]=[images[j],images[i]]}return images}
-function nextMemberOpeningImage(member){const key=String(member.email||member.name||'').trim().toLowerCase(),previous=memberOpeningImageHistory.get(key);if(!memberOpeningImageBag.length)memberOpeningImageBag=shuffledMemberOpeningImages();let index=memberOpeningImageBag.findIndex(file=>file!==previous);if(index<0){memberOpeningImageBag=shuffledMemberOpeningImages().filter(file=>file!==previous);index=0}const image=memberOpeningImageBag.splice(index,1)[0];if(!image)throw Error('No ICC opening image is available.');memberOpeningImageHistory.set(key,image);return image}
+function nextMemberOpeningImage(member){const key=String(member.id||member.name||'').trim().toLowerCase(),previous=memberOpeningImageHistory.get(key);if(!memberOpeningImageBag.length)memberOpeningImageBag=shuffledMemberOpeningImages();let index=memberOpeningImageBag.findIndex(file=>file!==previous);if(index<0){memberOpeningImageBag=shuffledMemberOpeningImages().filter(file=>file!==previous);index=0}const image=memberOpeningImageBag.splice(index,1)[0];if(!image)throw Error('No ICC opening image is available.');memberOpeningImageHistory.set(key,image);return image}
 function impact(personal=false){return scene('green','Beyond the cup','Good coffee. Bigger impact.',`<p>${personal?'Your coffee purchases are part of':'Our community is part of'} a FairChain model built around farmers, factories and forests.</p>${statGrid(stat('57.2%','Reported retail value retained at origin · 2025'),stat('136+','Jobs at origin · Moyee-wide'),stat('211,960','Coffee trees planted · cumulative'),stat('€3.3m','Farmer premiums · cumulative'))}${links}`,'Company-wide published historical claims, not 2026 Ireland totals or individual outcomes. No personal carbon or tree attribution. Product-specific carbon footprints and independent verification are still in development.','beyondbackground.webp')}
 function brewerArt(color='#326747'){return `<div class="art" aria-hidden="true"><svg viewBox="0 0 440 150"><g class="bean" transform="translate(0 0)"><rect x="115" y="12" width="205" height="14" rx="4" fill="#181717"/><rect x="121" y="26" width="47" height="99" rx="5" fill="${color}" stroke="#181717" stroke-width="3"/><rect x="177" y="30" width="63" height="38" rx="4" fill="#fff5e8" stroke="#181717" stroke-width="3"/><path d="M183 70H236L225 88H194Z" fill="#181717"/><path d="M197 92H224L238 119Q210 131 183 119Z" fill="#fff5e8" stroke="#181717" stroke-width="3"/><path d="M189 108H232L238 119Q210 131 183 119Z" fill="#a96b35"/><path d="M232 96Q260 96 249 115H237" fill="none" stroke="#181717" stroke-width="5"/><rect x="111" y="125" width="151" height="9" rx="3" fill="#181717"/><path d="M275 52H321V124H275Z" fill="#181717"/><rect x="281" y="58" width="34" height="23" fill="#fff5e8"/><rect x="285" y="93" width="26" height="24" rx="4" fill="#f9dd46"/><path d="M311 97Q323 97 319 109H311" fill="none" stroke="#f9dd46" stroke-width="3"/><rect x="270" y="125" width="56" height="9" rx="3" fill="#181717"/></g></svg></div>`}
-const machineRanks=[{"label": "Moccamaster KBG Select", "n": 131, "value": "131 sold"}, {"label": "Moccamaster KBGT Thermos", "n": 27, "value": "27 sold"}, {"label": "JURA E8", "n": 16, "value": "16 sold"}, {"label": "Moccamaster One Cup", "n": 13, "value": "13 sold"}, {"label": "JURA J10", "n": 3, "value": "3 sold"}, {"label": "JURA Z10", "n": 3, "value": "3 sold"}, {"label": "JURA ENA 8", "n": 2, "value": "2 sold"}, {"label": "JURA J10 Twin", "n": 1, "value": "1 sold"}];
 function publicScenes(){
- const t=DATA.all_store_weight_totals,i=DATA.icc_weight_totals,r=DATA.all_store_rankings,ml=r.filter(x=>x.Product.startsWith('Microlot Series:')),share=i.explicit_g/t.explicit_g*100;
  return [
-  scene('pink','01 / The opening','Moyee Ireland Wrapped.',`<p>2026. A whole year of radically good coffee.</p>${beanArt()}<div class="chip">The community edition</div>`,'Store-wide data preview: Irish-only geography is not yet verified.','opening.webp'),
-  scene('yellow','02 / The scale','You kept the coffee brewing.',`${big(t.explicit_g/1000,'kg')}${gallery(r.slice(0,3).map(x=>x.Product))}${statGrid(stat(fmt(t.explicit_bags),'Individual bags'),stat(fmt(Math.round(t.explicit_g/15)),'Estimated cups'))}`,'Explicit documented weights only, including known multipacks. Cups assume 15 g of coffee each.'),
-  scene('cream','03 / The favourite','The people have spoken.',`<p>Triple Blend led the store by documented coffee weight.</p>${imageSlot('triple-winner.webp','Triple Blend winner')}${bars(r.slice(0,4).map(x=>({label:x.Product,product:x.Product,value:kg(x.grams)+' kg',n:x.grams})),r[0].grams)}`,'Ranking by documented product weight; bundles not allocated to individual coffees.'),
-  scene('purple','04 / What’s been brewing?','Good coffee found a new home.',`${big(196)}<p>Home coffee machines sold this year.</p>${gallery(['Moccamaster KBG Select','JURA E8'],true)}${statGrid(stat('171','Moccamaster machines'),stat('25','JURA home machines'))}${bars(machineRanks.slice(0,4).map(x=>({...x,product:x.label})),131)}`,'Net machine units; excludes professional JURA machines, parts and accessories. Sales do not establish actual brewing habits.'),
-  scene('forest','05 / Moyee Ireland colour of the year','Forest Green.',`<p>Our community’s favourite Moccamaster KBG Select colour.</p>${moccamasterWinnerArt()}<p>Orange came close with 21.</p><div class="chip">MOYEE IRELAND COLOUR OF THE YEAR · 2026</div>`,'Highest-selling named KBG Select colour variant. Store-wide preview; Ireland-only geography not yet verified.'),
-  scene('purple','06 / The discoveries','Small lots. Big love.',`<h2 class="compact">${safe(clean(ml[0].Product))}</h2>${gallery([ml[0].Product],true)}<p>Our most-purchased standalone microlot by documented weight.</p>${statGrid(stat(kg(ml[0].grams)+' kg','Coffee purchased'),stat(fmt(ml[0].bags),'Bags'))}${bars(ml.slice(0,3).map(x=>({label:clean(x.Product),product:x.Product,value:kg(x.grams)+' kg',n:x.grams})),ml[0].grams)}`,'Not adjusted for stock availability or release dates.','discoveries1.webp'),
-  scene('pink','07 / The club','The club showed up.',`${big(Math.round(share*10)/10,'%')}<p>of documented store coffee weight came from active ICC members.</p>${statGrid(stat(fmt(DATA.active_members),'Active members'),stat(kg(i.explicit_g)+' kg','ICC coffee'),stat(fmt(i.explicit_bags),'ICC bags'),stat(fmt(DATA.icc_estimated_cups_at_15g),'Estimated ICC cups'))}`,'ICC cohort is included in the store totals. Active as of 3 December; location not verified.','clubbackground.webp'),
+  scene('pink','01 / The opening','Moyee Ireland Wrapped.',`<p>2026. A whole year of radically good coffee.</p>${beanArt()}<div class="chip">The community edition</div>`,'','opening.webp'),
+  scene('yellow','02 / The scale','You kept the coffee brewing.',`<p>We made every sip count — together, we’re part of something much bigger.</p>${beanArt()}<div class="chip">Every sip counts</div>`,''),
+  scene('cream','03 / The favourite','The people have spoken.',`<p>Triple Blend took the top spot. Here’s the community podium.</p>${podium(['Triple Blend','Double Blend','Single Origin','Dark Roast'])}`,''),
+  scene('purple','04 / What’s been brewing?','Good coffee found a new home.',`<p>A few of the home brewers our community loved.</p>${gallery(['JURA E8','Moccamaster KBG Select','Moccamaster KBGT Thermos'],true)}`,''),
+  scene('forest','05 / Moyee Ireland colour of the year','Forest Green.',`<p>Our community’s favourite Moccamaster KBG Select colour.</p>${moccamasterWinnerArt()}<div class="chip">MOYEE IRELAND COLOUR OF THE YEAR · 2026</div>`,''),
+  scene('purple','06 / The discoveries','Small lots. Big love.',`<h2 class="compact">Riverhut</h2>${gallery(['Microlot Series: Riverhut'],true)}<p>From Homa Bay County in western Kenya, Riverhut’s 20-acre farm sits 1,200 meters above sea level. Its microclimate shapes every bean.</p><p>This coffee is truly one-of-a-kind—not just because of its origin, but because of the story behind it. Grown in a region not traditionally known for coffee, it comes from one of the few pioneering farms in the area.</p>`,'','discoveries1.webp'),
+  scene('pink','07 / The club','The club showed up.',`<p>Good coffee, a community to share it with, and a bigger impact behind every sip.</p>${beanArt(14)}<p>Curious about the Club? There’s room for you.</p><a class="club-join" href="https://moyeecoffee.ie/pages/subscriptions?srsltid=AY6E9631eWNHdgWmfkp82Y2H_pVMX1Es_iCGl7kU6TrL-A-b1lwkgZuO" target="_blank" rel="noopener noreferrer">Explore the Impact Coffee Club ↗</a>`,'','clubbackground.webp'),
   impact(),
   scene('dark','09 / The closing','Here’s to more radically good coffee.',`${burst()}<p>Thank you for making 2026 a year of radically good coffee and radical impact.</p><p>In 2027, here’s to better coffee, more value staying where it’s grown, and a fairer coffee chain for the farmers, communities and forests behind every cup.</p><p><strong>Good for you. Better for the people behind your coffee.</strong></p><div class="downloadrow"><button class="pink" data-action="personal">Find my ICC Wrapped →</button><button class="outline" data-action="replay">Replay community edition</button></div>`,'Personal Wrapped is exclusive to Impact Coffee Club members.')
  ];
 }
 function memberMachineScenes(m){let p={};try{p=JSON.parse(m.home_machine_breakdown||'{}')}catch{}const items=Object.entries(p).filter(([,n])=>num(n)>0);if(!items.length)return [];return [scene('purple','Your home coffee setup','A new way to brew.',`${gallery(items.map(([name])=>name),true)}<p>This year you brought home:</p>${items.map(([name,n])=>`<h2 class="compact">${safe(name)}${n>1?' × '+fmt(n):''}</h2>`).join('')}<p>Here’s to more good coffee at home.</p>`,'Recorded net home-machine purchases from your order history.')];}
-function memberScenes(m){let g=num(m.explicit_total_grams),b=num(m.explicit_total_bags),orders=num(m.orders),distinct=num(m.distinct_standalone_coffees),micro=num(m.distinct_standalone_microlots),p={};try{p=JSON.parse(m.standalone_product_breakdown||'{}')}catch{}let ranks=Object.entries(p).filter(([,v])=>num(v.grams)>0).sort((a,b)=>num(b[1].grams)-num(a[1].grams)),best=ranks.length?ranks.filter(x=>num(x[1].grams)===num(ranks[0][1].grams)):[];let fav=best.map(x=>clean(x[0])).join(' & '),personality=m.draft_personality||'The Next Chapter';if(!g)personality='The Next Chapter';else if(!ranks.length)personality='The Coffee Regular';const desc={'The Creature of Habit':'You found what you loved and made it a ritual.','The Coffee Regular':'Good coffee earned a regular spot in your year.','The Microlot Hunter':'Small lots and new discoveries are your thing.','The Curious Cup':'There was always room for another coffee discovery.','The Next Chapter':'Your coffee story is still being written.'};return [scene('pink','01 / Your opening',`Hey, ${safe(nameOf(m))}.`,`<p>Your coffee. Your year. Your Impact Coffee Club Wrapped.</p>${beanArt()}<div class="chip">2026 / Made for you</div>`,'Member preview · private data · 1 Jan – 3 Dec.'),scene('yellow','02 / Your year in numbers',g?'You kept the coffee brewing.':'Every coffee story starts somewhere.',g?`${big(g/1000,'kg')}${ranks.length?gallery(ranks.slice(0,3).map(x=>x[0])):bagsArt()}${statGrid(stat(fmt(b),'Bags'),stat(fmt(Math.round(g/15)),'Estimated cups'),stat(fmt(orders),'Orders'))}`:`<p>We don't have a confirmed dry-coffee weight for your orders this year.</p>${statGrid(stat(fmt(orders),'Recorded orders'))}${beanArt(8)}`,'Confirmed weights only. Estimated cups at 15 g each; unconfirmed bundles and formats excluded.'),scene('cream','03 / Your go-to coffee',fav?(best.length>1?'Your favourites. A tie!':'You found your favourite.'):'Your coffee is still a mystery.',fav?`<h2 class="compact">${safe(fav)}</h2>${gallery(best.map(x=>x[0]),true)}${bars(ranks.slice(0,4).map(x=>({label:clean(x[0]),product:x[0],value:kg(x[1].grams)+' kg',n:x[1].grams})),ranks[0][1].grams)}`:`<p>There isn't enough documented standalone coffee detail to name a favourite.</p>${bagsArt()}`,'Standalone product weight only; blend origin and bundle contents not inferred.'),scene('purple','04 / Your discoveries',distinct>1?'A taste for something different.':'There’s nothing wrong with a favourite.',`${big(distinct)}<p>Different documented standalone coffees.</p>${statGrid(stat(fmt(micro),'Different microlots'),stat(fmt(b),'Documented bags'))}${micro>0?`<div class="chip">Small-lot coffee explorer</div>`:''}${gallery(ranks.filter(x=>micro?x[0].startsWith('Microlot Series:'):true).slice(0,6).map(x=>x[0]))}`,'Historical origin allocations and order dates are not available in the exports; no country or month claims.'),...memberMachineScenes(m),impact(true),scene('dark','Your coffee identity','This is your coffee identity.',`<div class="identity accent">${safe(personality)}</div>${burst()}<p>${safe(desc[personality]||'Your year was uniquely yours.')}</p><p>Thank you for making 2026 a year of radically good coffee and radical impact. Here’s to more of it in 2027.</p>${statGrid(stat(g?kg(g)+' kg':'—','Documented coffee'),stat(fmt(distinct),'Different coffees'))}<div class="downloadrow"><button class="pink" data-action="download">Save my card ↓</button><button class="outline" data-action="replay">Replay</button></div>`,'Draft personality based on documented standalone purchase behaviour. Share card excludes name and email.')];}
+function memberScenes(m){let g=num(m.explicit_total_grams),b=num(m.explicit_total_bags),orders=num(m.orders),distinct=num(m.distinct_standalone_coffees),micro=num(m.distinct_standalone_microlots),p={};try{p=JSON.parse(m.standalone_product_breakdown||'{}')}catch{}let ranks=Object.entries(p).filter(([,v])=>num(v.grams)>0).sort((a,b)=>num(b[1].grams)-num(a[1].grams)),best=ranks.length?ranks.filter(x=>num(x[1].grams)===num(ranks[0][1].grams)):[];let fav=best.map(x=>clean(x[0])).join(' & '),personality=m.draft_personality||'The Next Chapter';if(!g)personality='The Next Chapter';else if(!ranks.length)personality='The Coffee Regular';const desc={'The Creature of Habit':'You found what you loved and made it a ritual.','The Coffee Regular':'Good coffee earned a regular spot in your year.','The Microlot Hunter':'Small lots and new discoveries are your thing.','The Curious Cup':'There was always room for another coffee discovery.','The Next Chapter':'Your coffee story is still being written.'};return [scene('pink','01 / Your opening',`Hey, ${safe(nameOf(m))}.`,`<p>Your coffee. Your year. Your Impact Coffee Club Wrapped.</p>${beanArt()}<div class="chip">2026 / Made for you</div>`,'Your 2026 coffee story · 1 Jan – 3 Dec.'),scene('yellow','02 / Your year in numbers',g?'You kept the coffee brewing.':'Every coffee story starts somewhere.',g?`${big(g/1000,'kg')}${ranks.length?gallery(ranks.slice(0,3).map(x=>x[0])):bagsArt()}${statGrid(stat(fmt(b),'Bags'),stat(fmt(Math.round(g/15)),'Estimated cups'),stat(fmt(orders),'Orders'))}`:`<p>We don't have a confirmed dry-coffee weight for your orders this year.</p>${statGrid(stat(fmt(orders),'Recorded orders'))}${beanArt(8)}`,'Estimated at 15g per cup.'),scene('cream','03 / Your go-to coffee',fav?(best.length>1?'Your favourites. A tie!':'You found your favourite.'):'Your coffee is still a mystery.',fav?`<h2 class="compact">${safe(fav)}</h2>${gallery(best.map(x=>x[0]),true)}${bars(ranks.slice(0,4).map(x=>({label:clean(x[0]),product:x[0],value:kg(x[1].grams)+' kg',n:x[1].grams})),ranks[0][1].grams)}`:`<p>There isn't enough documented standalone coffee detail to name a favourite.</p>${bagsArt()}`,''),scene('purple','04 / Your discoveries',distinct>1?'A taste for something different.':'There’s nothing wrong with a favourite.',`${big(distinct)}<p>Different documented standalone coffees.</p>${statGrid(stat(fmt(micro),'Different microlots'),stat(fmt(b),'Documented bags'))}${micro>0?`<div class="chip">Small-lot coffee explorer</div>`:''}${gallery(ranks.filter(x=>micro?x[0].startsWith('Microlot Series:'):true).slice(0,6).map(x=>x[0]))}`,''),...memberMachineScenes(m),impact(true),scene('dark','Your coffee identity','This is your coffee identity.',`<div class="identity accent">${safe(personality)}</div>${burst()}<p>${safe(desc[personality]||'Your year was uniquely yours.')}</p><p>Thank you for making 2026 a year of radically good coffee and radical impact. Here’s to more of it in 2027.</p>${statGrid(stat(g?kg(g)+' kg':'—','Documented coffee'),stat(fmt(distinct),'Different coffees'))}<div class="downloadrow"><button class="pink" data-action="download">Save my card ↓</button><button class="outline" data-action="replay">Replay</button></div>`,'Share your Wrapped and show how you made every sip count in 2026.')];}
 function start(m){mode=m;scenes=m==='public'?publicScenes():memberScenes(current);step=0;show('story');render()}function render(){const s=scenes[step];$('stage').className='stage '+s.color;let title=s.title; // titles with user names are pre-escaped above
-$('stage').innerHTML=`<div class="rings" aria-hidden="true"></div><div class="stamp arrival"><span>${safe(String(step+1).padStart(2,'0')+' / '+s.label.replace(/^\d+\s*\/\s*/,''))}</span><span class="stamp-brand">MOYEE / 2026</span><span class="stage-mascot">${mascotArt()}</span></div><h2 class="arrival">${title}</h2><div class="arrival" style="display:flex;flex-direction:column;gap:15px">${s.body}</div><div class="fine arrival">${safe(s.foot)}</div>`;$('progress').replaceChildren();scenes.forEach((s,i)=>{let b=document.createElement('button');b.className=i===step?'current':i<step?'done':'';b.setAttribute('aria-label','Go to chapter '+(i+1));if(i===step)b.setAttribute('aria-current','step');b.onclick=()=>{step=i;render()};$('progress').append(b)});$('stepText').textContent=`${String(step+1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')} · ${mode==='public'?'Community':'My Wrapped'}`;$('prev').disabled=step===0;$('next').textContent=step===scenes.length-1?'Finish ✓':'Next →';$('switchBtn').textContent=mode==='public'?'My Wrapped ↗':'Community ↗';animateCounts();}
+$('stage').innerHTML=`<div class="rings" aria-hidden="true"></div><div class="stamp arrival"><span>${safe(String(step+1).padStart(2,'0')+' / '+s.label.replace(/^\d+\s*\/\s*/,''))}</span><span class="stamp-brand">MOYEE / 2026</span><span class="stage-mascot">${mascotArt()}</span></div><h2 class="arrival">${title}</h2><div class="arrival" style="display:flex;flex-direction:column;gap:15px">${s.body}</div>${s.foot?`<div class="fine arrival">${safe(s.foot)}</div>`:''}`;$('progress').replaceChildren();scenes.forEach((s,i)=>{let b=document.createElement('button');b.className=i===step?'current':i<step?'done':'';b.setAttribute('aria-label','Go to chapter '+(i+1));if(i===step)b.setAttribute('aria-current','step');b.onclick=()=>{step=i;render()};$('progress').append(b)});$('stepText').textContent=`${String(step+1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')} · ${mode==='public'?'Community':'My Wrapped'}`;$('prev').disabled=step===0;$('next').textContent=step===scenes.length-1?'Finish ✓':'Next →';$('switchBtn').textContent=mode==='public'?'My Wrapped ↗':'Community ↗';animateCounts();}
 let renderToken=0;function animateCounts(){let token=++renderToken;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('[data-count]').forEach(el=>{let value=Number(el.dataset.count),unit=el.querySelector('small')?.outerHTML||'',start=performance.now();function tick(t){if(token!==renderToken)return;let p=Math.min(1,(t-start)/750),v=value*(1-Math.pow(1-p,3));el.innerHTML=(p===1?fmt(value):fmt(Math.round(v)))+unit;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})}
 function advance(n){if(step+n>=scenes.length){show('home');return}if(step+n<0)return;step+=n;render()}
-$('stage').addEventListener('click',e=>{let a=e.target.closest('[data-action]')?.dataset.action;if(a==='replay'){step=0;render()}if(a==='personal')personal();if(a==='download')downloadCard()});$('adminToggle').onclick=()=>toggleAdmin();$('gateAdmin').onclick=()=>toggleAdmin(true);$('gatePublic').onclick=()=>start('public');$('gateHome').onclick=()=>show('home');$('heroStart').onclick=$('publicStart').onclick=()=>start('public');$('personalStart').onclick=personal;$('homeBtn').onclick=()=>show('home');$('switchBtn').onclick=()=>mode==='public'?personal():start('public');$('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);document.addEventListener('keydown',e=>{if(view!=='story'||['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)});
+$('stage').addEventListener('click',e=>{let a=e.target.closest('[data-action]')?.dataset.action;if(a==='replay'){step=0;render()}if(a==='personal')personal();if(a==='download')downloadCard()});$('adminToggle').onclick=()=>{if(adminOpen)toggleAdmin(false);else openAdmin()};$('gateAdmin').onclick=()=>toggleAdmin(true);$('gatePublic').onclick=()=>start('public');$('gateHome').onclick=()=>show('home');$('heroStart').onclick=$('publicStart').onclick=()=>start('public');$('heroIccStart').onclick=$('personalStart').onclick=personal;$('homeBtn').onclick=()=>show('home');$('switchBtn').onclick=()=>mode==='public'?personal():start('public');$('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);document.addEventListener('keydown',e=>{if(view!=='story'||['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)});
+document.getElementById('brandHome').addEventListener('click',event=>{event.preventDefault();show('home')});
 async function loadCardImage(src){const image=new Image();image.src=src;try{await image.decode();return image}catch{throw new Error(`Could not load card artwork: ${src}`)}}
 async function downloadCard(){
  if(!current)return;
  const m=current,g=num(m.explicit_total_grams);
  let personality=m.draft_personality||'The Next Chapter';
  if(!g)personality='The Next Chapter';else if(!num(m.distinct_standalone_coffees))personality='The Coffee Regular';
- const memberKey=String(m.email||m.name||'').trim().toLowerCase(),openingFile=mode==='personal'&&scenes[0]&&scenes[0].image?scenes[0].image:memberOpeningImageHistory.get(memberKey),selectedOpening=openingFile||nextMemberOpeningImage(m);
+ const memberKey=String(m.id||m.name||'').trim().toLowerCase(),openingFile=mode==='personal'&&scenes[0]&&scenes[0].image?scenes[0].image:memberOpeningImageHistory.get(memberKey),selectedOpening=openingFile||nextMemberOpeningImage(m);
  let background,logo,beanie;
  try{[background,logo,beanie]=await Promise.all([loadCardImage(`images/${encodeURI(selectedOpening)}`),loadCardImage('images/moyee.webp'),loadCardImage('images/beanie%20hero.webp')])}
  catch(error){alert(error instanceof Error?error.message:'Could not load the card artwork.');return}
@@ -898,19 +512,13 @@ async function downloadCard(){
   const favoriteText=favoriteNames.join(' · ');
   let favoriteFont=50,favoriteLines=wrapText(favoriteText,850,`900 ${favoriteFont}px Arial`);
   while(favoriteLines.length>3&&favoriteFont>34){favoriteFont-=2;favoriteLines=wrapText(favoriteText,850,`900 ${favoriteFont}px Arial`)}
-  const regions=favourites.map(([name])=>{
-   const meta=COFFEE_ORIGINS[name],region=String(meta?.region||'').trim(),verification=String(meta?.verification||'');
-   return /unconfirm|not specified|unverified|provisional|conflict|historical|likely|needs confirmation|probable|external|varies/i.test(`${region} ${verification}`)?'':region;
-  });
-  const favoriteRegion=regions.length&&regions[0]&&regions.every(region=>region===regions[0])?regions[0]:'';
   let favoriteY=932;
   for(const line of favoriteLines.slice(0,3))favoriteY+=favoriteFont+5;
-  const panelTop=815,panelHeight=Math.max(190,favoriteY-panelTop+(favoriteRegion?32:22));
+  const panelTop=815,panelHeight=Math.max(190,favoriteY-panelTop+22);
   x.fillStyle='rgba(255,245,232,.96)';x.fillRect(70,panelTop,940,panelHeight);x.fillStyle='#ed168c';x.fillRect(70,panelTop,14,panelHeight);
   x.fillStyle='#326747';x.font='bold 28px Arial';x.fillText('YOUR GO-TO COFFEE',110,868);
   favoriteY=932;
   for(const line of favoriteLines.slice(0,3)){x.font=`900 ${favoriteFont}px Arial`;x.fillStyle='#181717';x.fillText(line,110,favoriteY);favoriteY+=favoriteFont+5}
-  if(favoriteRegion){x.fillStyle='#326747';x.font='bold 26px Arial';x.fillText(`REGION · ${favoriteRegion.toUpperCase()}`,110,favoriteY+4)}
   personalityY=panelTop+panelHeight+95;
  }
  let personalityFont=96,personalityLines=wrapText(personality.toUpperCase(),940,`900 ${personalityFont}px Arial`);
@@ -928,4 +536,5 @@ async function downloadCard(){
 }
 const renderStoryScene=render;
 render=function(){const opening=scenes[step];if(mode==='personal'&&step===0&&!opening.image)opening.image=nextMemberOpeningImage(current);renderStoryScene();const s=scenes[step],stage=$('stage');if(s.image){stage.classList.add('has-background-image');stage.insertAdjacentHTML('beforeend',imageSlot(s.image,s.label,'background'));syncImageSlots(stage)}if(stage.querySelector('.moccamaster-winner-art'))stage.classList.add('moccamaster-winner-scene','has-background-image')};
+restoreIdentity();
 </script></body></html>

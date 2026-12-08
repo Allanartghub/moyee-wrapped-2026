@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.env*
+.dev.vars*
+*PRIVATE*.csv
+*.csv
+icc_kv_import.json
+cloudflare_secrets.json
+admin_code.txt
+private/

@@ -1,0 +1,7 @@
+**/*.csv
+**/*PRIVATE*
+**/icc_kv_import.json
+**/cloudflare_secrets.json
+**/admin_code.txt
+**/.env*
+**/.dev.vars*

@@ -1,0 +1,16 @@
+{
+  "name": "moyee-wrapped-2026",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {"directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api", "/api/*"]},
+  "kv_namespaces": [{"binding": "ICC_MEMBERS", "id": "926bbbcd0dfa4e87ace363bc27527de9"}],
+  "vars": {"LAUNCH_MODE": "LIVE"},
+  "ratelimits": [
+    {"name":"LOGIN_IP","namespace_id":"2026120401","simple":{"limit":20,"period":60}},
+    {"name":"LOGIN_ACCOUNT","namespace_id":"2026120402","simple":{"limit":5,"period":60}},
+    {"name":"API_LIMIT","namespace_id":"2026120403","simple":{"limit":120,"period":60}}
+  ],
+  "observability": {"enabled": false}
+}
